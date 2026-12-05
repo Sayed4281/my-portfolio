@@ -1,263 +1,246 @@
 'use client';
 
+import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
-import { motion, useReducedMotion } from 'framer-motion';
-import { 
-  ArrowRight, 
-  Download, 
-  FolderGit2, 
-  Clock, 
-  ShieldCheck, 
-  Github, 
-  Linkedin, 
-  Instagram, 
-  Mail
+import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
+import {
+  ArrowUpRight,
+  ArrowDown,
+  Download,
+  Github,
+  Linkedin,
+  Mail,
+  MapPin,
 } from 'lucide-react';
-import { WhatsAppIcon } from './WhatsAppIcon';
+import WhatsAppIcon from './WhatsAppIcon';
+import MagneticButton from './MagneticButton';
+import { PORTFOLIO_DATA } from '@/data/portfolioData';
 
 interface HomeHeroClientProps {
-  personal: {
-    name: string;
-    title: string;
-    bio: string;
-    resumeUrl: string;
-    photoUrl: string;
-    socials?: {
-      github?: string;
-      linkedin?: string;
-      instagram?: string;
-      whatsapp?: string;
-      email?: string;
-    };
-  };
+  personal: typeof PORTFOLIO_DATA.personal;
 }
 
+const ROLES = [
+  'Full Stack Developer',
+  'Technical Project Lead',
+  'Enterprise ERP Architect',
+  'Technical SEO Analyst',
+];
+
 export default function HomeHeroClient({ personal }: HomeHeroClientProps) {
-  const shouldReduceMotion = useReducedMotion();
+  const [roleIndex, setRoleIndex] = useState(0);
+  const heroRef = useRef<HTMLElement>(null);
 
-  const socialLinks = [
-    {
-      name: 'LinkedIn',
-      href: personal.socials?.linkedin || 'https://www.linkedin.com/in/er-sayed-shahloob-p/',
-      icon: <Linkedin size={18} />,
-      hoverClass: 'hover:border-[#0A66C2] hover:text-[#0A66C2] hover:bg-[#0A66C2]/5',
-    },
-    {
-      name: 'GitHub',
-      href: personal.socials?.github || 'https://github.com/Sayed4281',
-      icon: <Github size={18} />,
-      hoverClass: 'hover:border-[#101B3C] hover:text-[#101B3C] hover:bg-slate-50',
-    },
-    {
-      name: 'Instagram',
-      href: personal.socials?.instagram || 'https://www.instagram.com/_sayed_4281_?utm_source=qr&igsi=MTA2dW5nZDhyeHN1Yg==',
-      icon: <Instagram size={18} />,
-      hoverClass: 'hover:border-[#E4405F] hover:text-[#E4405F] hover:bg-[#E4405F]/5',
-    },
-    {
-      name: 'WhatsApp',
-      href: personal.socials?.whatsapp || 'https://wa.me/919567220971',
-      icon: <WhatsAppIcon size={18} className="transition-colors" />,
-      hoverClass: 'hover:border-[#25D366] hover:text-[#25D366] hover:bg-[#25D366]/5',
-    },
-    {
-      name: 'Email',
-      href: personal.socials?.email || 'mailto:sayedshahloobpofficial@gmail.com',
-      icon: <Mail size={18} />,
-      hoverClass: 'hover:border-[#1677FF] hover:text-[#1677FF] hover:bg-[#1677FF]/5',
-    },
-  ];
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ['start start', 'end start'],
+  });
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: shouldReduceMotion ? 0 : 0.09,
-        delayChildren: shouldReduceMotion ? 0 : 0.1,
-      },
-    },
-  };
+  const imageY = useTransform(scrollYProgress, [0, 1], [0, 64]);
+  const cardScale = useTransform(scrollYProgress, [0, 1], [1, 0.94]);
+  const innerImgScale = useTransform(scrollYProgress, [0, 1], [1.04, 1]);
+  const textY = useTransform(scrollYProgress, [0, 1], [0, -28]);
+  const textOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0.35]);
 
-  const itemVariants = {
-    hidden: { opacity: 0, y: shouldReduceMotion ? 0 : 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: shouldReduceMotion ? 0.1 : 0.55,
-        ease: [0.21, 0.47, 0.32, 0.98],
-      },
-    },
-  };
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setRoleIndex((prev) => (prev + 1) % ROLES.length);
+    }, 2800);
+    return () => clearInterval(interval);
+  }, []);
 
   return (
-    <section className="relative pt-6 sm:pt-10 lg:pt-12 pb-8 sm:pb-12 lg:pb-14 overflow-hidden bg-gradient-to-b from-[#F7FAFF] via-white to-white flex items-center">
-      {/* Decorative ambient blobs */}
-      <div className="absolute top-0 right-1/4 w-[450px] h-[450px] bg-blue-500/[0.04] rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute top-1/3 left-10 w-[350px] h-[350px] bg-indigo-500/[0.03] rounded-full blur-[120px] pointer-events-none" />
-
-      <div className="max-w-[1240px] w-full mx-auto px-4 sm:px-6 relative z-10">
-        <div className="grid lg:grid-cols-12 gap-6 lg:gap-8 items-center">
-          {/* Left Column: Sequenced Narrative & Actions */}
-          <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            animate="visible"
-            className="lg:col-span-7 space-y-4 sm:space-y-5 text-left"
-          >
-            {/* 1. Badge */}
-            <motion.div variants={itemVariants}>
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EFF6FF] border border-blue-200/70 text-[#1677FF] text-xs font-bold tracking-wide shadow-2xs">
-                <span className="text-[10px]">◆</span>
-                <span>{personal.title}</span>
-              </div>
+    <section
+      ref={heroRef}
+      className="relative pt-8 pb-14 sm:pt-14 sm:pb-20 lg:pt-18 lg:pb-24 bg-[#F7F6F2] overflow-hidden"
+    >
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-6">
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          {/* Left Column: Kinetic Editorial Typography */}
+          <motion.div style={{ y: textY, opacity: textOpacity }} className="lg:col-span-7 space-y-6">
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+              className="flex flex-wrap items-center gap-3"
+            >
+              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0B0D11] text-[#F7F6F2] text-xs font-mono font-medium">
+                <span className="w-2 h-2 rounded-full bg-[#B8F83D] animate-pulse" />
+                {personal.availability}
+              </span>
+              <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-[#E2E0D8] text-[#4B5563] text-xs font-mono">
+                <MapPin size={12} className="text-[#1D4ED8]" />
+                Kerala, India
+              </span>
             </motion.div>
 
-            {/* 2. Main Heading */}
-            <motion.h1
-              variants={itemVariants}
-              className="text-3xl sm:text-4xl lg:text-[46px] xl:text-[52px] font-heading font-black text-[#101B3C] tracking-tight leading-[1.12]"
-            >
-              Hi, I&apos;m <br />
-              <span className="text-[#101B3C]">Sayed</span>{' '}
-              <span className="text-brand-gradient">Shahloob P</span>
-            </motion.h1>
+            {/* Masked Display Headline */}
+            <div className="space-y-2">
+              <div className="overflow-hidden">
+                <motion.h1
+                  initial={{ y: '100%' }}
+                  animate={{ y: 0 }}
+                  transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+                  className="text-4xl sm:text-6xl lg:text-[68px] font-heading font-black text-[#0B0D11] tracking-[-0.04em] leading-[1.02]"
+                >
+                  Sayed Shahloob P<span className="text-[#1D4ED8]">.</span>
+                </motion.h1>
+              </div>
 
-            {/* 3. Professional Subtitle */}
-            <motion.h2
-              variants={itemVariants}
-              className="text-lg sm:text-xl font-heading font-bold text-[#101B3C] tracking-tight"
-            >
-              Building Modern Web Experiences
-            </motion.h2>
+              <motion.div
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.55, delay: 0.14 }}
+                className="flex flex-wrap items-center gap-2.5 pt-2"
+              >
+                <span className="text-base sm:text-xl font-medium text-[#4B5563]">
+                  Engineering products as a
+                </span>
+                <div className="relative h-8 sm:h-9 flex items-center overflow-hidden">
+                  <AnimatePresence mode="wait">
+                    <motion.span
+                      key={ROLES[roleIndex]}
+                      initial={{ opacity: 0, y: 14 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -14 }}
+                      transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                      className="text-base sm:text-xl font-heading font-extrabold text-[#1D4ED8]"
+                    >
+                      {ROLES[roleIndex]}
+                    </motion.span>
+                  </AnimatePresence>
+                </div>
+              </motion.div>
+            </div>
 
-            {/* 4. Description */}
             <motion.p
-              variants={itemVariants}
-              className="text-[#64748B] text-sm sm:text-base leading-relaxed max-w-xl font-normal"
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.22 }}
+              className="text-sm sm:text-base lg:text-[17px] text-[#4B5563] leading-relaxed max-w-2xl"
             >
               {personal.bio}
             </motion.p>
 
-            {/* 5. CTA Buttons */}
+            {/* CTAs */}
             <motion.div
-              variants={itemVariants}
-              className="flex flex-wrap items-center gap-3.5 pt-1"
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.28 }}
+              className="flex flex-wrap items-center gap-3.5 pt-2"
             >
-              <Link
-                href="/projects"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-white font-semibold text-sm sm:text-base btn-gradient group shadow-md shadow-blue-500/20 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200"
-              >
-                <span>View My Projects</span>
-                <ArrowRight size={17} className="group-hover:translate-x-1.5 transition-transform duration-200" />
-              </Link>
+              <MagneticButton strength={20}>
+                <Link
+                  href="/projects"
+                  className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-sm btn-ink group"
+                >
+                  <span>Explore Work</span>
+                  <ArrowUpRight
+                    size={16}
+                    className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
+                  />
+                </Link>
+              </MagneticButton>
 
               <a
                 href={personal.resumeUrl}
-                download
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white border border-[#E4ECF7] hover:border-blue-400 text-[#101B3C] font-semibold text-sm sm:text-base shadow-sm hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 group"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-sm btn-outline-ink"
               >
+                <Download size={15} />
                 <span>Download CV</span>
-                <Download size={17} className="text-[#1677FF] group-hover:translate-y-0.5 transition-transform duration-200" />
               </a>
+
+              <Link
+                href="/contact"
+                className="inline-flex items-center gap-1 px-3 py-3 text-sm font-semibold text-[#0B0D11] hover:text-[#1D4ED8] transition-colors underline underline-offset-4 decoration-[#D5D2C8] hover:decoration-[#1D4ED8]"
+              >
+                Let&apos;s Talk
+              </Link>
             </motion.div>
 
-            {/* 6. Social Media Accounts Horizontal Row with Stagger & Tooltip */}
-            <motion.div variants={itemVariants} className="pt-2">
-              <div className="flex items-center gap-2.5 flex-wrap">
-                {socialLinks.map((social) => (
+            {/* Social Row */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.55, delay: 0.35 }}
+              className="flex items-center gap-2.5 pt-3"
+            >
+              {[
+                { icon: Github, href: personal.socials.github, label: 'GitHub' },
+                { icon: Linkedin, href: personal.socials.linkedin, label: 'LinkedIn' },
+                { icon: WhatsAppIcon, href: personal.socials.whatsapp, label: 'WhatsApp' },
+                { icon: Mail, href: personal.socials.email, label: 'Email' },
+              ].map((social) => {
+                const Icon = social.icon;
+                return (
                   <a
-                    key={social.name}
+                    key={social.label}
                     href={social.href}
-                    target="_blank"
+                    target={social.label === 'Email' ? undefined : '_blank'}
                     rel="noopener noreferrer"
-                    title={social.name}
-                    aria-label={social.name}
-                    className={`w-10 h-10 rounded-xl bg-white border border-[#E4ECF7] flex items-center justify-center shadow-xs hover:shadow-md hover:-translate-y-1 transition-all duration-200 text-[#64748B] ${social.hoverClass}`}
+                    aria-label={social.label}
+                    className="w-10 h-10 rounded-full bg-white border border-[#E2E0D8] flex items-center justify-center text-[#0B0D11] hover:bg-[#0B0D11] hover:text-[#F7F6F2] hover:border-[#0B0D11] transition-all active:scale-95"
                   >
-                    {social.icon}
+                    <Icon size={16} />
                   </a>
-                ))}
-              </div>
+                );
+              })}
             </motion.div>
           </motion.div>
 
-          {/* Right Column: Profile Photo + Floating Card + Annotation */}
-          <div className="lg:col-span-5 relative flex items-center justify-center">
-            <div className="relative w-full max-w-[310px] sm:max-w-[340px] lg:max-w-[365px]">
-              {/* Soft Organic Blue Backdrop Blob */}
-              <div className="absolute -inset-4 bg-gradient-to-tr from-[#1677FF]/15 via-blue-100 to-[#6945FF]/10 rounded-[2.5rem] blur-xl transform -rotate-3" />
+          {/* Right Column: Scroll-Parallax Portrait Frame */}
+          <motion.div
+            style={{ y: imageY, scale: cardScale }}
+            initial={{ opacity: 0, scale: 0.96 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.75, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-5"
+          >
+            <div className="relative rounded-[2rem] bg-white border border-[#E2E0D8] p-3.5 sm:p-4 shadow-[0_28px_64px_-24px_rgba(11,13,17,0.14)]">
+              <div className="relative aspect-[4/4.5] rounded-[1.5rem] overflow-hidden bg-[#ECEAE3]">
+                <motion.img
+                  style={{ scale: innerImgScale }}
+                  src={personal.photoUrl}
+                  alt={personal.name}
+                  className="w-full h-full object-cover object-top"
+                />
+              </div>
 
-              {/* Photo Frame with gentle scale entrance */}
-              <motion.div
-                initial={{ opacity: 0, scale: shouldReduceMotion ? 1 : 0.94 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.65, delay: 0.2, ease: [0.21, 0.47, 0.32, 0.98] }}
-                className="relative rounded-[2rem] overflow-hidden border-2 border-white shadow-xl bg-white"
-              >
-                <div className="aspect-[4/4.5] sm:aspect-[4/4.3] w-full overflow-hidden relative">
-                  <img
-                    src="/sayed.png"
-                    alt={personal.name}
-                    className="w-full h-full object-cover object-top hover:scale-103 transition-transform duration-500"
-                  />
+              <div className="mt-3.5 px-2 pb-1 flex items-center justify-between gap-4">
+                <div>
+                  <p className="font-mono text-[11px] uppercase tracking-wider text-[#6B7280]">
+                    Current Role
+                  </p>
+                  <p className="font-heading font-bold text-sm text-[#0B0D11]">
+                    Jr. Software Engineer &bull; Hirush Global
+                  </p>
                 </div>
-              </motion.div>
-
-              {/* Floating Achievement Card on the right */}
-              <motion.div
-                initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 20, scale: shouldReduceMotion ? 1 : 0.95 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                transition={{ duration: 0.55, delay: 0.38, ease: [0.21, 0.47, 0.32, 0.98] }}
-                className="absolute -bottom-3 -right-2 sm:-right-4 bg-white/95 backdrop-blur-md border border-[#E4ECF7] rounded-xl p-3 sm:p-3.5 shadow-[0_10px_25px_rgba(22,119,255,0.10)] space-y-2.5 z-20 min-w-[165px]"
-              >
-                <div className="flex items-center gap-2.5">
-                  <div className="w-7 h-7 rounded-lg bg-blue-50 border border-blue-200/80 flex items-center justify-center text-[#1677FF]">
-                    <FolderGit2 size={14} />
-                  </div>
-                  <div>
-                    <div className="font-heading font-extrabold text-sm text-[#101B3C] leading-none">7+</div>
-                    <div className="text-[10px] text-[#64748B] font-medium">Projects Completed</div>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-2.5">
-                  <div className="w-7 h-7 rounded-lg bg-blue-50 border border-blue-200/80 flex items-center justify-center text-[#1677FF]">
-                    <Clock size={14} />
-                  </div>
-                  <div>
-                    <div className="font-heading font-extrabold text-sm text-[#101B3C] leading-none">1+</div>
-                    <div className="text-[10px] text-[#64748B] font-medium">Years Experience</div>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-2.5">
-                  <div className="w-7 h-7 rounded-lg bg-blue-50 border border-blue-200/80 flex items-center justify-center text-[#1677FF]">
-                    <ShieldCheck size={14} />
-                  </div>
-                  <div>
-                    <div className="font-heading font-extrabold text-sm text-[#101B3C] leading-none">100%</div>
-                    <div className="text-[10px] text-[#64748B] font-medium">Commitment</div>
-                  </div>
-                </div>
-              </motion.div>
-
-              {/* Handwritten Annotation top-right */}
-              <motion.div
-                initial={{ opacity: 0, rotate: 12, scale: 0.9 }}
-                animate={{ opacity: 1, rotate: 6, scale: 1 }}
-                transition={{ duration: 0.5, delay: 0.5, ease: 'easeOut' }}
-                className="absolute -top-6 right-0 select-none pointer-events-none"
-              >
-                <div className="font-handwritten text-lg sm:text-xl text-[#1677FF] font-bold tracking-wide drop-shadow-sm flex items-center gap-1">
-                  <span>Code Build Improve</span>
-                  <span className="text-lg">↗</span>
-                </div>
-              </motion.div>
+                <span className="px-3 py-1 rounded-full bg-[#B8F83D] text-[#0B0D11] font-mono text-xs font-bold shrink-0">
+                  98+ SEO
+                </span>
+              </div>
             </div>
-          </div>
+          </motion.div>
         </div>
+
+        {/* Scroll Cue */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.6 }}
+          className="hidden sm:flex items-center gap-2 pt-10 text-xs font-mono text-[#6B7280]"
+        >
+          <motion.span
+            animate={{ y: [0, 4, 0] }}
+            transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
+            className="w-6 h-6 rounded-full border border-[#D5D2C8] flex items-center justify-center text-[#0B0D11]"
+          >
+            <ArrowDown size={12} />
+          </motion.span>
+          <span>Scroll to explore selected work</span>
+        </motion.div>
       </div>
     </section>
   );

@@ -1,222 +1,192 @@
 'use client';
 
 import { useState, useRef, useEffect } from 'react';
-
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Send, Sparkles, MessageSquare, ChevronRight } from 'lucide-react';
 
 const AIChatBot = () => {
-    const [isOpen, setIsOpen] = useState(false);
-    const [messages, setMessages] = useState([
-        {
-            type: 'bot',
-            text: "Welcome! I am Sayed's Virtual Assistant. Experience, skills, or ERP projects—how can I assist your inquiry today?"
-        }
-    ]);
-    const [input, setInput] = useState('');
-    const messagesEndRef = useRef<HTMLDivElement>(null);
+  const [isOpen, setIsOpen] = useState(false);
+  const [messages, setMessages] = useState([
+    {
+      type: 'bot',
+      text: "Welcome! I am Sayed's Virtual Assistant. Ask me about his experience, ERP projects, tech stack, or how to get in touch.",
+    },
+  ]);
+  const [input, setInput] = useState('');
+  const messagesEndRef = useRef<HTMLDivElement>(null);
 
-    const scrollToBottom = () => {
-        messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
-    };
+  useEffect(() => {
+    if (isOpen) messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+  }, [messages, isOpen]);
 
-    useEffect(() => {
-        if (isOpen) {
-            scrollToBottom();
-        }
-    }, [messages, isOpen]);
+  const quickResponses: Record<string, string> = {
+    skills:
+      'Sayed specializes in Enterprise ERP architecture, Next.js 15, React, TypeScript, Node.js, PostgreSQL, Flutter, and Technical SEO. See the full matrix on /about.',
+    experience:
+      'Sayed is Jr. Software Engineer at Hirush Global LLP, Software Developer at Pro26 LLP, and previously Application Manager at Eduthalim International. View his career timeline on /about#experience.',
+    projects:
+      'Flagship builds include Hirush ERP (HRMS, Payroll, CRM, RBAC), AI Website SEO Auditor SaaS, and RTO FleetHub. Explore case studies on /projects.',
+    contact:
+      'Reach Sayed at sayedshahloobpofficial@gmail.com, +91 9567220971 (Call/WhatsApp), or via the /contact page.',
+    education:
+      'Sayed holds a B.Tech in Computer Science & Engineering (8.08 CGPA) from MEA Engineering College, Kerala.',
+    cv: "You can download Sayed's Resume directly using the 'Resume' button in the top navigation bar.",
+    default:
+      'Got it! Ask me about Sayed’s projects, experience, tech stack, education, or contact details.',
+  };
 
-    const quickResponses: Record<string, string> = {
-        skills: "Sayed is proficient in Enterprise ERP architecture, Project Management (Agile, Jira, Scope), Technical SEO, React.js, Next.js 15, TypeScript, Flutter, Node.js, and PostgreSQL. See his tech stack overview on the Services page (/services#technologies).",
-        experience: "Sayed is Jr. Software Engineer at Hirush Global LLP, Software Developer at Pro26 LLP, and previously Application Manager at Eduthalim International. View his full career timeline on the About page (/about#experience).",
-        projects: "Sayed's flagship system is Hirush ERP (HRMS, CRM, Finance, Payroll, Attendance, RBAC) and NeuVitX AI (ICETI4T 2025 research publication). View full case studies on the Projects page (/projects).",
-        contact: "You can reach Sayed via email (sayedshahloobpofficial@gmail.com), phone/WhatsApp (+91 9567220971), or the Contact page (/contact).",
-        education: "Sayed holds a B.Tech in Computer Science & Engineering (8.08 CGPA) from MEA Engineering College / APJ Abdul Kalam Technological University and published research at ICETI4T 2025.",
-        cv: "You can download Sayed's verified Curriculum Vitae directly using the 'Resume' button in the Header or on the About page!",
-        default: "Request received. Feel free to explore the portfolio to learn more about Sayed's work, or ask me about his projects, experience, services, or how to contact him."
-    };
+  const sendQuery = (queryText: string) => {
+    if (!queryText.trim()) return;
+    setMessages((prev) => [...prev, { type: 'user', text: queryText }]);
 
-    const sendQuery = (queryText: string) => {
-        if (!queryText.trim()) return;
+    const lower = queryText.toLowerCase();
+    let response = quickResponses.default;
+    if (lower.includes('skill') || lower.includes('tech') || lower.includes('stack')) {
+      response = quickResponses.skills;
+    } else if (lower.includes('experience') || lower.includes('work') || lower.includes('job')) {
+      response = quickResponses.experience;
+    } else if (lower.includes('project') || lower.includes('erp') || lower.includes('hirush')) {
+      response = quickResponses.projects;
+    } else if (lower.includes('contact') || lower.includes('email') || lower.includes('phone')) {
+      response = quickResponses.contact;
+    } else if (lower.includes('education') || lower.includes('degree')) {
+      response = quickResponses.education;
+    } else if (lower.includes('cv') || lower.includes('resume')) {
+      response = quickResponses.cv;
+    }
 
-        const userMessage = { type: 'user', text: queryText };
-        setMessages(prev => [...prev, userMessage]);
+    setTimeout(() => {
+      setMessages((prev) => [...prev, { type: 'bot', text: response }]);
+    }, 260);
+    setInput('');
+  };
 
-        const lowerInput = queryText.toLowerCase();
-        let response = quickResponses.default;
+  const suggestionChips = [
+    'Hirush ERP Details',
+    'Technical Stack',
+    'Work Experience',
+    'Contact Information',
+    'Download Resume',
+  ];
 
-        if (lowerInput.includes('skill') || lowerInput.includes('technology') || lowerInput.includes('tech stack')) {
-            response = quickResponses.skills;
-        } else if (lowerInput.includes('experience') || lowerInput.includes('work') || lowerInput.includes('job')) {
-            response = quickResponses.experience;
-        } else if (lowerInput.includes('project') || lowerInput.includes('erp') || lowerInput.includes('hirush')) {
-            response = quickResponses.projects;
-        } else if (lowerInput.includes('contact') || lowerInput.includes('email') || lowerInput.includes('reach') || lowerInput.includes('phone')) {
-            response = quickResponses.contact;
-        } else if (lowerInput.includes('education') || lowerInput.includes('study') || lowerInput.includes('degree')) {
-            response = quickResponses.education;
-        } else if (lowerInput.includes('cv') || lowerInput.includes('resume')) {
-            response = quickResponses.cv;
-        }
-
-        setTimeout(() => {
-            const botMessage = { type: 'bot', text: response };
-            setMessages(prev => [...prev, botMessage]);
-        }, 350);
-
-        setInput('');
-    };
-
-    const handleSend = () => {
-        sendQuery(input);
-    };
-
-    const handleKeyPress = (e: React.KeyboardEvent) => {
-        if (e.key === 'Enter' && !e.shiftKey) {
-            e.preventDefault();
-            handleSend();
-        }
-    };
-
-    const suggestionChips = [
-        "Hirush ERP Details",
-        "Technical Stack",
-        "Work Experience",
-        "Contact Information",
-        "Download Resume"
-    ];
-
-    return (
-        <>
-            {/* Corporate Floating Bot Trigger Button */}
-            <motion.button
-                onClick={() => setIsOpen(!isOpen)}
-                className="fixed bottom-6 right-5 sm:bottom-8 sm:right-8 z-50 w-14 h-14 sm:w-16 sm:h-16 flex items-center justify-center group min-h-[56px] min-w-[56px]"
-                initial={{ opacity: 0, scale: 0 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ type: 'spring', delay: 1 }}
-                aria-label="Toggle AI Virtual Assistant"
+  return (
+    <>
+      <motion.button
+        onClick={() => setIsOpen(!isOpen)}
+        className="fixed bottom-6 right-5 sm:bottom-8 sm:right-8 z-50 w-14 h-14 rounded-full bg-[#0B0D11] text-[#F7F6F2] shadow-[0_12px_32px_rgba(11,13,17,0.28)] border border-white/15 flex items-center justify-center hover:bg-[#1D4ED8] transition-colors"
+        initial={{ opacity: 0, scale: 0 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ type: 'spring', delay: 0.8 }}
+        aria-label="Toggle Assistant"
+      >
+        <AnimatePresence mode="wait">
+          {isOpen ? (
+            <motion.div
+              key="close"
+              initial={{ rotate: -90, opacity: 0 }}
+              animate={{ rotate: 0, opacity: 1 }}
+              exit={{ rotate: 90, opacity: 0 }}
             >
-                <div className="absolute inset-0 bg-gradient-to-r from-blue-600 to-indigo-600 rounded-full shadow-xl shadow-blue-500/30 group-hover:scale-105 transition-all duration-300 flex items-center justify-center border border-white/40">
-                    <AnimatePresence mode="wait">
-                        {isOpen ? (
-                            <motion.div
-                                key="close"
-                                initial={{ rotate: -90, opacity: 0 }}
-                                animate={{ rotate: 0, opacity: 1 }}
-                                exit={{ rotate: 90, opacity: 0 }}
-                            >
-                                <X className="text-white" size={22} />
-                            </motion.div>
-                        ) : (
-                            <motion.div
-                                key="chat"
-                                initial={{ scale: 0.5, opacity: 0 }}
-                                animate={{ scale: 1, opacity: 1 }}
-                                exit={{ scale: 0.5, opacity: 0 }}
-                            >
-                                <MessageSquare className="text-white" size={22} />
-                            </motion.div>
-                        )}
-                    </AnimatePresence>
+              <X size={20} />
+            </motion.div>
+          ) : (
+            <motion.div
+              key="chat"
+              initial={{ scale: 0.6, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.6, opacity: 0 }}
+            >
+              <MessageSquare size={20} />
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </motion.button>
+
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: 18, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 18, scale: 0.96 }}
+            transition={{ duration: 0.2 }}
+            className="fixed bottom-24 right-4 sm:right-8 z-50 w-[calc(100vw-2rem)] sm:w-[375px] rounded-2xl bg-white border border-[#E2E0D8] shadow-[0_24px_60px_rgba(11,13,17,0.18)] overflow-hidden flex flex-col max-h-[500px]"
+          >
+            <div className="px-4 py-3.5 bg-[#0B0D11] text-[#F7F6F2] flex items-center justify-between">
+              <div className="flex items-center gap-2.5">
+                <div className="w-8 h-8 rounded-lg bg-[#B8F83D] text-[#0B0D11] flex items-center justify-center">
+                  <Sparkles size={15} />
                 </div>
-            </motion.button>
+                <div>
+                  <h4 className="text-sm font-heading font-bold">Sayed&apos;s Assistant</h4>
+                  <p className="text-[11px] font-mono text-[#B8F83D]">Online</p>
+                </div>
+              </div>
+              <button
+                onClick={() => setIsOpen(false)}
+                className="p-1.5 rounded-lg text-[#9CA3AF] hover:text-white transition-colors"
+                aria-label="Close chat"
+              >
+                <X size={16} />
+              </button>
+            </div>
 
-            {/* Corporate Chat Modal Interface */}
-            <AnimatePresence>
-                {isOpen && (
-                    <motion.div
-                        initial={{ opacity: 0, scale: 0.9, y: 20 }}
-                        animate={{ opacity: 1, scale: 1, y: 0 }}
-                        exit={{ opacity: 0, scale: 0.9, y: 20 }}
-                        className="fixed bottom-24 right-4 sm:right-8 z-50 w-[calc(100vw-2rem)] sm:w-[380px] h-[520px] max-h-[80vh] bg-white border border-slate-200/90 rounded-[2rem] shadow-2xl overflow-hidden backdrop-blur-2xl flex flex-col justify-between"
-                    >
-                        {/* Header */}
-                        <div className="p-4 sm:p-5 bg-slate-50 border-b border-slate-200/80 flex items-center justify-between">
-                            <div className="flex items-center gap-3">
-                                <div className="w-9 h-9 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center text-blue-600">
-                                    <Sparkles size={16} />
-                                </div>
-                                <div>
-                                    <h3 className="text-xs font-black text-slate-900 uppercase tracking-wider">AI Portfolio Assistant</h3>
-                                    <div className="flex items-center gap-1.5">
-                                        <div className="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse" />
-                                        <span className="text-[10px] font-bold text-slate-500 uppercase tracking-tighter">Instant Support</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <button 
-                                onClick={() => setIsOpen(false)}
-                                className="p-1.5 text-slate-400 hover:text-slate-800 rounded-lg hover:bg-slate-200/60 transition-colors"
-                            >
-                                <X size={18} />
-                            </button>
-                        </div>
+            <div className="flex-1 overflow-y-auto p-4 space-y-3 min-h-[210px] bg-[#F7F6F2]">
+              {messages.map((msg, idx) => (
+                <div key={idx} className={`flex ${msg.type === 'user' ? 'justify-end' : 'justify-start'}`}>
+                  <div
+                    className={`max-w-[85%] px-3.5 py-2.5 rounded-2xl text-xs sm:text-[13px] leading-relaxed ${
+                      msg.type === 'user'
+                        ? 'bg-[#0B0D11] text-[#F7F6F2] rounded-br-sm'
+                        : 'bg-white border border-[#E2E0D8] text-[#0B0D11] rounded-bl-sm'
+                    }`}
+                  >
+                    {msg.text}
+                  </div>
+                </div>
+              ))}
+              <div ref={messagesEndRef} />
+            </div>
 
-                        {/* Messages Body */}
-                        <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-3.5 bg-slate-50/30">
-                            {messages.map((message, index) => (
-                                <motion.div
-                                    key={index}
-                                    initial={{ opacity: 0, x: message.type === 'user' ? 15 : -15 }}
-                                    animate={{ opacity: 1, x: 0 }}
-                                    className={`flex ${message.type === 'user' ? 'justify-end' : 'justify-start'}`}
-                                >
-                                    <div
-                                        className={`max-w-[85%] p-3.5 rounded-2xl text-xs leading-relaxed font-medium ${
-                                            message.type === 'user'
-                                            ? 'bg-blue-600 text-white font-semibold shadow-md'
-                                            : 'bg-white text-slate-700 border border-slate-200/80 shadow-xs'
-                                        }`}
-                                    >
-                                        {message.text}
-                                    </div>
-                                </motion.div>
-                            ))}
-                            <div ref={messagesEndRef} />
-                        </div>
+            <div className="px-3 py-2 bg-white border-t border-[#E2E0D8] flex gap-1.5 overflow-x-auto">
+              {suggestionChips.map((chip) => (
+                <button
+                  key={chip}
+                  onClick={() => sendQuery(chip)}
+                  className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#F7F6F2] hover:bg-[#0B0D11] border border-[#E2E0D8] text-[11px] font-mono text-[#0B0D11] hover:text-[#F7F6F2] transition-colors"
+                >
+                  <span>{chip}</span>
+                  <ChevronRight size={10} />
+                </button>
+              ))}
+            </div>
 
-                        {/* Suggestion Chips */}
-                        <div className="px-4 py-2 bg-slate-50/80 border-t border-slate-200/80 overflow-x-auto no-scrollbar flex items-center gap-1.5">
-                            {suggestionChips.map((chip, idx) => (
-                                <button
-                                    key={idx}
-                                    onClick={() => sendQuery(chip)}
-                                    className="px-2.5 py-1 text-[10px] font-bold text-blue-600 bg-white border border-slate-200 hover:border-blue-400 hover:bg-blue-50/50 rounded-full whitespace-nowrap transition-all shrink-0 flex items-center gap-1 shadow-xs"
-                                >
-                                    <span>{chip}</span>
-                                    <ChevronRight size={12} className="text-blue-500" />
-                                </button>
-                            ))}
-                        </div>
-
-                        {/* Input Core */}
-                        <div className="p-3.5 sm:p-4 bg-slate-50 border-t border-slate-200/80">
-                            <div className="relative flex items-center">
-                                <input
-                                    type="text"
-                                    value={input}
-                                    onChange={(e) => setInput(e.target.value)}
-                                    onKeyPress={handleKeyPress}
-                                    placeholder="Type your question..."
-                                    className="w-full bg-white border border-slate-200 text-slate-900 text-xs px-4 py-3 rounded-xl focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all placeholder:text-slate-400 pr-10 shadow-xs"
-                                />
-                                <motion.button
-                                    onClick={handleSend}
-                                    whileHover={{ scale: 1.05 }}
-                                    whileTap={{ scale: 0.95 }}
-                                    className="absolute right-2 p-2 bg-blue-600 rounded-lg text-white hover:bg-blue-700 transition-colors"
-                                >
-                                    <Send size={12} />
-                                </motion.button>
-                            </div>
-                        </div>
-                    </motion.div>
-                )}
-            </AnimatePresence>
-        </>
-    );
+            <div className="p-3 bg-white border-t border-[#E2E0D8] flex items-center gap-2">
+              <input
+                type="text"
+                value={input}
+                onChange={(e) => setInput(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    sendQuery(input);
+                  }
+                }}
+                placeholder="Ask about projects, stack, or hire..."
+                className="flex-1 bg-[#F7F6F2] border border-[#E2E0D8] focus:border-[#0B0D11] rounded-xl px-3.5 py-2 text-xs sm:text-sm text-[#0B0D11] placeholder:text-[#6B7280] focus:outline-none"
+              />
+              <button
+                onClick={() => sendQuery(input)}
+                aria-label="Send message"
+                className="p-2.5 rounded-xl bg-[#0B0D11] text-[#F7F6F2] hover:bg-[#1D4ED8] transition-colors shrink-0"
+              >
+                <Send size={15} />
+              </button>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
+  );
 };
 
 export default AIChatBot;
-

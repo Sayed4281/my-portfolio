@@ -1,7 +1,6 @@
 'use client';
 
 import { motion, useMotionValue, useSpring } from 'framer-motion';
-
 import { useEffect, useState } from 'react';
 
 const CustomCursor = () => {
@@ -10,16 +9,12 @@ const CustomCursor = () => {
   const cursorX = useMotionValue(-100);
   const cursorY = useMotionValue(-100);
 
-  const springConfig = { damping: 25, stiffness: 200 };
+  const springConfig = { damping: 24, stiffness: 240 };
   const cursorXSpring = useSpring(cursorX, springConfig);
   const cursorYSpring = useSpring(cursorY, springConfig);
 
   useEffect(() => {
-    // Detect touch device
-    const checkTouch = () => {
-      setIsTouchDevice('ontouchstart' in window || navigator.maxTouchPoints > 0);
-    };
-    checkTouch();
+    setIsTouchDevice('ontouchstart' in window || navigator.maxTouchPoints > 0);
 
     const moveCursor = (e: MouseEvent) => {
       cursorX.set(e.clientX);
@@ -41,8 +36,8 @@ const CustomCursor = () => {
       }
     };
 
-    window.addEventListener('mousemove', moveCursor);
-    window.addEventListener('mouseover', handleMouseOver);
+    window.addEventListener('mousemove', moveCursor, { passive: true });
+    window.addEventListener('mouseover', handleMouseOver, { passive: true });
 
     return () => {
       window.removeEventListener('mousemove', moveCursor);
@@ -55,7 +50,7 @@ const CustomCursor = () => {
   return (
     <>
       <motion.div
-        className="fixed top-0 left-0 w-7 h-7 rounded-full border border-blue-600/40 pointer-events-none z-[9999] hidden lg:block"
+        className="fixed top-0 left-0 w-7 h-7 rounded-full border border-white pointer-events-none z-[9999] hidden lg:block mix-blend-difference"
         style={{
           x: cursorXSpring,
           y: cursorYSpring,
@@ -63,14 +58,13 @@ const CustomCursor = () => {
           translateY: '-50%',
         }}
         animate={{
-          scale: isHovering ? 2.2 : 1,
-          backgroundColor: isHovering ? 'rgba(37, 99, 235, 0.12)' : 'rgba(37, 99, 235, 0)',
-          borderColor: isHovering ? 'rgba(37, 99, 235, 0.85)' : 'rgba(37, 99, 235, 0.4)',
+          scale: isHovering ? 1.9 : 1,
+          backgroundColor: isHovering ? '#FFFFFF' : 'transparent',
         }}
-        transition={{ type: 'spring', damping: 20, stiffness: 250 }}
+        transition={{ type: 'spring', damping: 22, stiffness: 280 }}
       />
       <motion.div
-        className="fixed top-0 left-0 w-2 h-2 bg-blue-600 rounded-full pointer-events-none z-[9999] hidden lg:block shadow-[0_0_8px_rgba(37,99,235,0.4)]"
+        className="fixed top-0 left-0 w-1.5 h-1.5 bg-white rounded-full pointer-events-none z-[9999] hidden lg:block mix-blend-difference"
         style={{
           x: cursorX,
           y: cursorY,
@@ -83,4 +77,3 @@ const CustomCursor = () => {
 };
 
 export default CustomCursor;
-

@@ -1,187 +1,158 @@
 'use client';
 
 import { useState } from 'react';
-import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
-import { 
-  ArrowRight, 
-  Github, 
-  Play,
-  Layers
-} from 'lucide-react';
+import { ExternalLink, CheckCircle2 } from 'lucide-react';
+import ProjectVisual from './ProjectVisual';
 import { ProjectItem } from '@/data/portfolioData';
 
 interface ProjectsClientViewProps {
-  initialProjects: ProjectItem[];
+  projects: ProjectItem[];
 }
 
-export default function ProjectsClientView({ initialProjects }: ProjectsClientViewProps) {
-  const [activeFilter, setActiveFilter] = useState('All');
+export default function ProjectsClientView({ projects }: ProjectsClientViewProps) {
+  const categories = ['All', ...Array.from(new Set(projects.map((p) => p.category)))];
+  const [selectedCategory, setSelectedCategory] = useState('All');
 
-  const filterTabs = [
-    'All',
-    'Enterprise Systems',
-    'Web Applications',
-    'AI & SaaS'
-  ];
-
-  const filteredProjects = initialProjects.filter((p) => {
-    if (activeFilter === 'All') return true;
-    if (activeFilter === 'Enterprise Systems') return p.category === 'Enterprise Systems';
-    if (activeFilter === 'Web Applications') return p.category === 'Web Applications';
-    if (activeFilter === 'AI & SaaS') return p.category === 'AI & Research';
-    return true;
-  });
+  const filteredProjects =
+    selectedCategory === 'All'
+      ? projects
+      : projects.filter((p) => p.category === selectedCategory);
 
   return (
-    <>
-      {/* ============================================================== */}
-      {/* 2. PROJECT FILTERS BAR                                         */}
-      {/* ============================================================== */}
-      <section className="py-4 sm:py-6 bg-white border-b border-[#E4ECF7]/60">
-        <div className="max-w-[1240px] mx-auto px-4 sm:px-6">
-          <div className="flex items-center flex-wrap gap-2.5 sm:gap-3">
-            {filterTabs.map((tab) => {
-              const isActive = activeFilter === tab;
-              return (
-                <button
-                  key={tab}
-                  onClick={() => setActiveFilter(tab)}
-                  className={`px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-400 ${
-                    isActive
-                      ? 'bg-[#1677FF] text-white shadow-md shadow-blue-500/25 scale-[1.02]'
-                      : 'bg-[#F0F5FF] text-[#64748B] hover:text-[#101B3C] hover:bg-[#E4ECF7]'
-                  }`}
-                >
-                  {tab}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* ============================================================== */}
-      {/* 3. PROJECT GRID — DIRECT INQUIRY VIA CONTACT FORM              */}
-      {/* ============================================================== */}
-      <section className="py-8 sm:py-12 bg-[#F7FAFF]">
-        <div className="max-w-[1240px] mx-auto px-4 sm:px-6">
-          {filteredProjects.length === 0 ? (
-            <div className="text-center py-10 bg-white rounded-2xl border border-[#E4ECF7] p-8">
-              <Layers size={40} className="mx-auto text-slate-400 mb-3" />
-              <h3 className="font-heading font-bold text-lg text-[#101B3C]">
-                No projects found in this category
-              </h3>
-              <p className="text-xs sm:text-sm text-[#64748B] mt-1 mb-4">
-                Try selecting &apos;All&apos; to view all enterprise and web projects.
-              </p>
+    <section className="py-10 sm:py-14 bg-[#F7F6F2] border-t border-[#E2E0D8]">
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 space-y-12 sm:space-y-16">
+        {/* Category Filter Tabs */}
+        <div className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
+          {categories.map((cat) => {
+            const active = selectedCategory === cat;
+            return (
               <button
-                onClick={() => setActiveFilter('All')}
-                className="px-5 py-2 rounded-full bg-[#1677FF] text-white text-xs font-semibold"
+                key={cat}
+                onClick={() => setSelectedCategory(cat)}
+                className={`relative shrink-0 px-5 py-2.5 rounded-full text-xs sm:text-sm font-mono font-semibold transition-colors ${
+                  active
+                    ? 'text-[#F7F6F2]'
+                    : 'text-[#4B5563] hover:text-[#0B0D11] bg-white border border-[#E2E0D8]'
+                }`}
               >
-                Reset Filter
-              </button>
-            </div>
-          ) : (
-            <motion.div 
-              layout
-              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"
-            >
-              <AnimatePresence mode="popLayout">
-                {filteredProjects.map((project) => (
+                {active && (
                   <motion.div
-                    layout
-                    key={project.id}
-                    initial={{ opacity: 0, scale: 0.96 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.96 }}
-                    transition={{ duration: 0.28, ease: [0.21, 0.47, 0.32, 0.98] }}
-                    className="ref-card flex flex-col justify-between overflow-hidden group bg-white hover:-translate-y-1.5 hover:shadow-[0_16px_36px_rgba(16,27,60,0.08)] hover:border-blue-400 transition-all duration-300"
-                  >
-                    <div>
-                      {/* Project Screenshot -> links directly to Contact Form */}
-                      <Link
-                        href="/contact"
-                        className="block relative aspect-[16/10] overflow-hidden bg-slate-100 border-b border-[#E4ECF7] cursor-pointer"
-                      >
-                        <img
-                          src={project.image}
-                          alt={project.title}
-                          className="w-full h-full object-cover object-top group-hover:scale-[1.035] transition-transform duration-500 ease-out"
+                    layoutId="projectFilterPill"
+                    className="absolute inset-0 bg-[#0B0D11] rounded-full"
+                    transition={{ type: 'spring', stiffness: 360, damping: 28 }}
+                  />
+                )}
+                <span className="relative z-10">{cat}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Unboxed Alternating Split Rows */}
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={selectedCategory}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="divide-y divide-[#E2E0D8]"
+          >
+            {filteredProjects.map((project, idx) => {
+              const isReversed = idx % 2 === 1;
+              return (
+                <motion.article
+                  key={project.id}
+                  initial={{ opacity: 0, y: 28 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.18 }}
+                  transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+                  className="py-12 sm:py-16 lg:py-20 first:pt-2"
+                >
+                  <div className="grid lg:grid-cols-12 gap-8 lg:gap-14 items-center">
+                    {/* Image Side (Unboxed) */}
+                    <div
+                      className={`lg:col-span-7 ${
+                        isReversed ? 'lg:order-2' : 'lg:order-1'
+                      }`}
+                    >
+                      <div className="relative aspect-[16/10] rounded-2xl overflow-hidden bg-[#ECEAE3] group shadow-[0_20px_50px_-20px_rgba(11,13,17,0.18)]">
+                        <ProjectVisual
+                          project={project}
+                          className="group-hover:scale-[1.02] transition-transform duration-700 ease-out"
                         />
-                        <div className="absolute top-3 left-3 flex items-center gap-1.5">
-                          <span className="px-3 py-0.5 rounded-full bg-blue-600/90 text-white text-[11px] font-bold shadow-xs">
-                            {project.badgeCategory}
-                          </span>
-                        </div>
-                      </Link>
-
-                      {/* Card Body */}
-                      <div className="p-6">
-                        <Link
-                          href="/contact"
-                          className="block font-heading font-bold text-lg text-[#101B3C] mb-2 group-hover:text-[#1677FF] transition-colors cursor-pointer line-clamp-1"
-                        >
-                          {project.title}
-                        </Link>
-
-                        <p className="text-xs sm:text-[13px] text-[#64748B] leading-relaxed line-clamp-2 mb-4">
-                          {project.summary}
-                        </p>
-
-                        {/* Tech Stack Badges */}
-                        <div className="flex flex-wrap gap-1.5 mb-6">
-                          {project.technologies.slice(0, 5).map((tech) => (
-                            <span
-                              key={tech}
-                              className="px-2.5 py-0.5 rounded-md bg-[#EFF6FF] text-[#1677FF] text-[11px] font-medium border border-blue-100"
-                            >
-                              {tech}
-                            </span>
-                          ))}
-                        </div>
                       </div>
                     </div>
 
-                    {/* Actions Footer */}
-                    <div className="p-6 pt-0 flex items-center justify-between border-t border-slate-100 pt-4">
-                      <Link
-                        href="/contact"
-                        className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1677FF] hover:text-[#2563EB] group/btn cursor-pointer"
-                      >
-                        <span>View Details</span>
-                        <ArrowRight size={14} className="group-hover/btn:translate-x-1.5 transition-transform duration-200" />
-                      </Link>
+                    {/* Editorial Content Side (Unboxed) */}
+                    <div
+                      className={`lg:col-span-5 space-y-5 ${
+                        isReversed ? 'lg:order-1' : 'lg:order-2'
+                      }`}
+                    >
+                      <div className="flex items-center justify-between">
+                        <span className="font-mono text-sm font-bold text-[#1D4ED8]">
+                          0{idx + 1} / {project.badgeCategory}
+                        </span>
+                        <span className="font-mono text-xs text-[#6B7280]">
+                          {project.status}
+                        </span>
+                      </div>
 
-                      {project.link ? (
-                        <a
-                          href={project.link}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-[#1677FF] transition-colors"
-                        >
-                          <Play size={13} className="fill-current text-[#1677FF]" />
-                          <span>Live Demo</span>
-                        </a>
-                      ) : (
-                        <a
-                          href={project.github || 'https://github.com/Sayed4281'}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-slate-900 transition-colors"
-                        >
-                          <Github size={13} />
-                          <span>Source Code</span>
-                        </a>
+                      <h2 className="font-heading font-black text-2xl sm:text-3xl lg:text-[34px] text-[#0B0D11] tracking-tight leading-[1.12]">
+                        {project.title}
+                      </h2>
+
+                      <p className="text-sm sm:text-base text-[#4B5563] leading-relaxed">
+                        {project.summary}
+                      </p>
+
+                      {/* Key Modules */}
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pt-1">
+                        {project.modules.slice(0, 4).map((mod) => (
+                          <div
+                            key={mod}
+                            className="flex items-center gap-2 text-xs text-[#0B0D11]"
+                          >
+                            <CheckCircle2 size={13} className="text-[#1D4ED8] shrink-0" />
+                            <span className="truncate">{mod}</span>
+                          </div>
+                        ))}
+                      </div>
+
+                      {/* Clean Tech List */}
+                      <div className="flex flex-wrap gap-x-4 gap-y-1.5 font-mono text-xs text-[#4B5563] pt-1">
+                        {project.technologies.slice(0, 5).map((tech) => (
+                          <span key={tech} className="inline-flex items-center gap-1.5">
+                            <span className="w-1 h-1 rounded-full bg-[#1D4ED8]" />
+                            <span>{tech}</span>
+                          </span>
+                        ))}
+                      </div>
+
+                      {/* Actions */}
+                      {project.link && (
+                        <div className="pt-2 flex flex-wrap items-center gap-3">
+                          <a
+                            href={project.link}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs sm:text-sm btn-ink"
+                          >
+                            <span>Visit Live</span>
+                            <ExternalLink size={14} />
+                          </a>
+                        </div>
                       )}
                     </div>
-                  </motion.div>
-                ))}
-              </AnimatePresence>
-            </motion.div>
-          )}
-        </div>
-      </section>
-    </>
+                  </div>
+                </motion.article>
+              );
+            })}
+          </motion.div>
+        </AnimatePresence>
+      </div>
+    </section>
   );
 }

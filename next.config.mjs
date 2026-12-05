@@ -19,12 +19,17 @@ const nextConfig = {
       },
       {
         source: '/skills',
-        destination: '/services#technologies',
+        destination: '/about#technologies',
+        permanent: true,
+      },
+      {
+        source: '/services',
+        destination: '/about',
         permanent: true,
       },
       {
         source: '/what-i-do',
-        destination: '/services',
+        destination: '/about',
         permanent: true,
       },
     ];

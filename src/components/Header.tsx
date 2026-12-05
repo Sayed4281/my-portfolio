@@ -4,8 +4,10 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, ArrowRight } from 'lucide-react';
+import { Menu, X, ArrowUpRight, FileText } from 'lucide-react';
 import BrandLogo from './BrandLogo';
+import MagneticButton from './MagneticButton';
+import { PORTFOLIO_DATA } from '@/data/portfolioData';
 
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -16,7 +18,6 @@ export default function Header() {
     { name: 'Home', href: '/' },
     { name: 'About', href: '/about' },
     { name: 'Projects', href: '/projects' },
-    { name: 'Services', href: '/services' },
     { name: 'Contact', href: '/contact' },
   ];
 
@@ -26,25 +27,17 @@ export default function Header() {
   };
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
+    const handleScroll = () => setIsScrolled(window.scrollY > 20);
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Close mobile menu on route change
   useEffect(() => {
     setMobileMenuOpen(false);
   }, [pathname]);
 
-  // Prevent background scroll when mobile menu is open
   useEffect(() => {
-    if (mobileMenuOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = 'unset';
-    }
+    document.body.style.overflow = mobileMenuOpen ? 'hidden' : 'unset';
     return () => {
       document.body.style.overflow = 'unset';
     };
@@ -54,61 +47,79 @@ export default function Header() {
     <header
       className={`sticky top-0 z-50 w-full transition-all duration-300 ${
         isScrolled
-          ? 'bg-white/90 backdrop-blur-md shadow-[0_4px_20px_rgba(16,27,60,0.06)] border-b border-[#E4ECF7]'
-          : 'bg-white/70 backdrop-blur-sm border-b border-[#E4ECF7]/60'
+          ? 'bg-[#F7F6F2]/90 backdrop-blur-xl border-b border-[#E2E0D8] shadow-[0_8px_30px_rgba(11,13,17,0.05)]'
+          : 'bg-[#F7F6F2]/75 backdrop-blur-md border-b border-transparent'
       }`}
     >
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 h-[72px] sm:h-[80px] flex items-center justify-between">
-        {/* Left: Brand Logo */}
+      <div
+        className={`max-w-[1280px] mx-auto px-4 sm:px-6 flex items-center justify-between transition-all duration-300 ${
+          isScrolled ? 'h-[66px] sm:h-[70px]' : 'h-[76px] sm:h-[84px]'
+        }`}
+      >
         <BrandLogo />
 
-        {/* Center: Desktop Navigation Links */}
-        <nav className="hidden md:flex items-center gap-8 lg:gap-10">
+        {/* Center Navigation Pill */}
+        <nav className="hidden md:flex items-center gap-1 p-1.5 rounded-full bg-[#ECEAE3]/90 border border-[#DFDDD4]">
           {navLinks.map((item) => {
             const active = isActive(item.href);
             return (
               <Link
                 key={item.name}
                 href={item.href}
-                className={`relative py-2 text-sm sm:text-[15px] font-semibold transition-colors duration-200 ${
-                  active ? 'text-[#1677FF]' : 'text-[#101B3C] hover:text-[#1677FF]'
+                className={`relative px-4 py-1.5 rounded-full text-sm font-semibold transition-colors duration-200 ${
+                  active ? 'text-[#F7F6F2]' : 'text-[#4B5563] hover:text-[#0B0D11]'
                 }`}
               >
-                <span>{item.name}</span>
                 {active && (
                   <motion.div
                     layoutId="activeNavIndicator"
-                    className="absolute -bottom-1 left-0 right-0 h-[2.5px] bg-[#1677FF] rounded-full"
-                    transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                    className="absolute inset-0 bg-[#0B0D11] rounded-full"
+                    transition={{ type: 'spring', stiffness: 380, damping: 32 }}
                   />
                 )}
+                <span className="relative z-10">{item.name}</span>
               </Link>
             );
           })}
         </nav>
 
-        {/* Right: CTA Button */}
-        <div className="hidden md:flex items-center">
-          <Link
-            href="/contact"
-            className="inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 rounded-full text-white font-semibold text-sm btn-gradient group"
+        {/* Right Actions */}
+        <div className="hidden md:flex items-center gap-3">
+          <a
+            href={PORTFOLIO_DATA.personal.resumeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-mono font-semibold text-[#0B0D11] border border-[#D5D2C8] hover:border-[#0B0D11] bg-white/70 transition-all"
           >
-            <span>Get In Touch</span>
-            <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" />
-          </Link>
+            <FileText size={14} />
+            <span>Resume</span>
+          </a>
+
+          <MagneticButton strength={20}>
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full text-sm btn-ink group"
+            >
+              <span>Let&apos;s Talk</span>
+              <ArrowUpRight
+                size={15}
+                className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
+              />
+            </Link>
+          </MagneticButton>
         </div>
 
-        {/* Mobile Hamburger Button */}
+        {/* Mobile Toggle */}
         <button
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          className="md:hidden p-2 rounded-xl text-[#101B3C] hover:bg-slate-100 transition-colors focus:outline-none focus:ring-2 focus:ring-[#1677FF]"
+          className="md:hidden p-2.5 rounded-xl text-[#0B0D11] bg-white border border-[#E2E0D8] hover:border-[#0B0D11] transition-colors"
         >
-          {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+          {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
         </button>
       </div>
 
-      {/* Mobile Drawer Menu */}
+      {/* Mobile Drawer */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
@@ -116,36 +127,51 @@ export default function Header() {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.25 }}
-            className="md:hidden bg-white border-b border-[#E4ECF7] shadow-xl overflow-hidden"
+            className="md:hidden bg-[#F7F6F2] border-b border-[#E2E0D8] shadow-xl overflow-hidden"
           >
-            <div className="px-5 py-6 space-y-4">
-              {navLinks.map((item) => {
+            <div className="px-5 py-6 space-y-2">
+              {navLinks.map((item, idx) => {
                 const active = isActive(item.href);
                 return (
-                  <Link
+                  <motion.div
                     key={item.name}
-                    href={item.href}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className={`flex items-center justify-between py-2.5 px-3 rounded-xl text-base font-semibold transition-colors ${
-                      active
-                        ? 'bg-[#EFF6FF] text-[#1677FF]'
-                        : 'text-[#101B3C] hover:bg-slate-50'
-                    }`}
+                    initial={{ opacity: 0, x: -12 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: idx * 0.04 }}
                   >
-                    <span>{item.name}</span>
-                    {active && <span className="w-2 h-2 rounded-full bg-[#1677FF]" />}
-                  </Link>
+                    <Link
+                      href={item.href}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className={`flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold transition-all ${
+                        active
+                          ? 'bg-[#0B0D11] text-[#F7F6F2]'
+                          : 'text-[#4B5563] hover:text-[#0B0D11] hover:bg-white'
+                      }`}
+                    >
+                      <span>{item.name}</span>
+                      <ArrowUpRight size={15} />
+                    </Link>
+                  </motion.div>
                 );
               })}
 
-              <div className="pt-2 border-t border-slate-100">
+              <div className="pt-4 mt-4 border-t border-[#E2E0D8] grid grid-cols-2 gap-3">
+                <a
+                  href={PORTFOLIO_DATA.personal.resumeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm btn-outline-ink"
+                >
+                  <FileText size={15} />
+                  <span>Resume</span>
+                </a>
                 <Link
                   href="/contact"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="w-full inline-flex items-center justify-center gap-2 py-3 rounded-full text-white font-semibold text-sm btn-gradient"
+                  className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm btn-ink"
                 >
-                  <span>Get In Touch</span>
-                  <ArrowRight size={16} />
+                  <span>Let&apos;s Talk</span>
+                  <ArrowUpRight size={15} />
                 </Link>
               </div>
             </div>
