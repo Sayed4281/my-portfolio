@@ -5,8 +5,8 @@ import { motion, useScroll, useSpring } from 'framer-motion';
 export default function ScrollProgressBar() {
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
-    stiffness: 100,
-    damping: 30,
+    stiffness: 140,
+    damping: 32,
     restDelta: 0.001,
   });
 
@@ -14,7 +14,7 @@ export default function ScrollProgressBar() {
     <motion.div
       style={{ scaleX }}
       aria-hidden="true"
-      className="fixed top-0 left-0 right-0 h-[2.5px] bg-gradient-to-r from-[#1677FF] via-[#4F46E5] to-[#9333EA] origin-left z-[60] pointer-events-none"
+      className="fixed top-0 left-0 right-0 h-[3px] bg-[#1D4ED8] origin-left z-[70] pointer-events-none"
     />
   );
 }
