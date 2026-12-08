@@ -265,27 +265,27 @@ export const PORTFOLIO_DATA = {
       github: 'https://github.com/Sayed4281'
     },
     {
-      id: 'vehicle-rto-system',
-      title: 'RTO FleetHub — Vehicle Documentation & Payment Management',
+      id: 'brookvalley-hms',
+      title: 'Brookvalley HMS — Hotel Management & Accounting System',
       category: 'Enterprise Systems',
-      badgeCategory: 'Fleet & RTO',
-      tag: 'Enterprise System',
-      status: 'Production Fleet System',
-      summary: 'Specialized vehicle RTO compliance and payments platform tracking RC status, automated RTO tax deadlines, insurance renewals, permit verification, and payment ledgers.',
-      problem: 'Commercial fleet owners experience severe penalties and downtime due to unmonitored RTO tax expiry, insurance renewals, and disorganized physical documents.',
-      role: 'Full-Stack Developer — Designed the vehicle compliance tracking matrix, automated renewal notification triggers, and payment reconciliation ledger.',
-      architecture: 'Relational fleet database with automated cron jobs monitoring document validity periods, calculating pending taxes, and handling payments.',
-      image: '/vehicle-rto-system.jpg',
-      technologies: ['React', 'TypeScript', 'Node.js', 'PostgreSQL', 'Tailwind CSS', 'Payment Gateway', 'Notification Cron'],
+      badgeCategory: 'Hospitality ERP',
+      tag: 'Next.js 16 / Supabase',
+      status: 'Production Enterprise HMS',
+      summary: 'Full-stack Hotel Management System engineered for end-to-end hospitality operations, atomic overlap-safe room bookings, visual room timeline, unified multi-account ledger, vendor payables, payroll incentives, and 5-tier RBAC anti-fraud governance.',
+      problem: 'Hospitality teams struggle with double-booked rooms, disconnected cash/bank accounting, unverified vendor credit purchases, and unauthorized booking edits.',
+      role: 'Full-Stack & Systems Architect — Engineered the modular feature-based Next.js 16 architecture, Supabase PostgreSQL RLS & atomic RPCs, Cloudflare R2 storage, and Firebase dual-sync.',
+      architecture: 'Next.js 16 App Router + React 19 + TypeScript (Strict) backed by Supabase PostgreSQL (PL/pgSQL FOR UPDATE locking RPCs & RLS), Cloudflare R2 (S3 SDK), and Firebase Firestore dual-sync.',
+      image: '/brookvalley-hms.jpg',
+      technologies: ['Next.js 16', 'React 19', 'TypeScript', 'Supabase', 'PostgreSQL', 'Cloudflare R2', 'Firebase', 'Zod', 'ExcelJS'],
       modules: [
-        'Vehicle RC Status Tracking',
-        'Automated RTO Tax Calculator',
-        'Insurance & Permit Expiry Alerts',
-        'Digital Document Locker (342+ Docs)',
-        'Payment Reconciliation Ledger',
-        'Fleet Compliance Score (94%)'
+        'Atomic Overlap-Safe Booking RPCs',
+        'Visual Room Calendar & Daily Sheets',
+        'Reconciled Cash/Bank Ledger & P&L',
+        'Vendor Payables & Credit Settlements',
+        'Payroll, Sales Incentives & 5-Tier RBAC',
+        'Cloudflare R2 Proofs & Multi-Cloud Backups'
       ],
-      isFeatured: true,
+      isFeatured: false,
       github: 'https://github.com/Sayed4281'
     },
     {
@@ -323,7 +323,7 @@ export const PORTFOLIO_DATA = {
       problem: 'Traditional portfolio templates struggled to showcase high-resolution video reels without dragging down page performance and Core Web Vitals.',
       role: 'Frontend Developer — Designed responsive component hierarchy and optimized asset loading pipelines for sub-second page interaction.',
       architecture: 'Lazy-loaded video players with progressive poster frame pre-fetching, dynamic video modal, and Framer Motion layout transitions.',
-      image: '/dilshad.png',
+      image: '/dilshad.jpg',
       technologies: ['React.js', 'Framer Motion', 'Tailwind CSS', 'GSAP Animation', 'Vite'],
       modules: [
         'Fluid Interaction Design',
@@ -335,30 +335,6 @@ export const PORTFOLIO_DATA = {
       ],
       isFeatured: false,
       link: 'https://muhammed-dilshad-p.vercel.app/'
-    },
-    {
-      id: 'seo-strategist-portfolio',
-      title: 'SEO Strategist Personal Brand Portal',
-      category: 'Web Applications',
-      badgeCategory: 'SEO Portal',
-      tag: 'Web App',
-      status: 'Live Production Web App',
-      summary: 'High-performance personal brand portal for Haron Saeed engineered for search engine indexability, achieving 98+ Google Lighthouse scores with rich schema markup.',
-      problem: 'Digital portfolio required exceptional Core Web Vitals performance, automated social preview cards, and comprehensive schema taxonomy.',
-      role: 'Frontend Engineer & SEO Specialist — Implemented technical SEO architecture, structured data JSON-LD, and responsive design.',
-      architecture: 'Static site generation with pre-rendered semantic HTML, optimized WebP imagery, and schema.org microdata.',
-      image: '/haron.png',
-      technologies: ['React.js', 'Tailwind CSS', 'Technical SEO', 'Vite', 'Schema JSON-LD'],
-      modules: [
-        '98+ Google Lighthouse Score',
-        'Schema.org JSON-LD Taxonomy',
-        'Automated OpenGraph Cards',
-        'Core Web Vitals Optimization',
-        'Pre-rendered Semantic HTML',
-        'Ultra-Fast CDN Delivery'
-      ],
-      isFeatured: false,
-      link: 'https://haronsaeed.vercel.app/'
     },
     {
       id: 'restaurant-pos',
@@ -482,13 +458,18 @@ export const PORTFOLIO_DATA = {
     { name: 'PostgreSQL', category: 'Databases', icon: 'postgresql' },
     { name: 'MongoDB', category: 'Databases', icon: 'mongodb' },
     { name: 'Supabase', category: 'Databases', icon: 'supabase' },
+    { name: 'Prisma', category: 'Databases', icon: 'prisma' },
     { name: 'Technical SEO', category: 'SEO & Optimization', icon: 'seo' },
     { name: 'Google Search Console', category: 'SEO & Optimization', icon: 'gsc' },
     { name: 'Google Business Profile', category: 'SEO & Optimization', icon: 'gbp' },
     { name: 'Git', category: 'Tools', icon: 'git' },
+    { name: 'GitHub', category: 'Tools', icon: 'github' },
     { name: 'Figma', category: 'Tools', icon: 'figma' },
+    { name: 'Zoho Mail', category: 'Tools', icon: 'zoho' },
     { name: 'Docker', category: 'Cloud & Deployment', icon: 'docker' },
-    { name: 'Vercel', category: 'Cloud & Deployment', icon: 'vercel' }
+    { name: 'Vercel', category: 'Cloud & Deployment', icon: 'vercel' },
+    { name: 'AWS', category: 'Cloud & Deployment', icon: 'aws' },
+    { name: 'Cloudflare', category: 'Cloud & Deployment', icon: 'cloudflare' }
   ],
 
   workflowSteps: [
