@@ -4,9 +4,12 @@ import ScrollReveal from '@/components/ScrollReveal';
 import { PORTFOLIO_DATA } from '@/data/portfolioData';
 
 export const metadata: Metadata = {
-  title: 'My Projects — Sayed Shahloob P | Enterprise ERP & Web Engineering',
+  title: 'Projects — Sayed Shahloob P | Enterprise ERP, HMS, HRMS & Financial Systems',
   description:
-    'Enterprise ERP systems, full-stack web applications, AI SEO tools, and cloud utilities built by Sayed Shahloob P.',
+    'Enterprise ERP platforms, hospitality accounting systems, financial management PWAs, HRMS, and real-time web applications engineered by Sayed Shahloob P.',
+  alternates: {
+    canonical: '/projects',
+  },
 };
 
 export default function ProjectsPage() {
@@ -19,19 +22,19 @@ export default function ProjectsPage() {
           <div className="max-w-3xl space-y-5">
             <ScrollReveal animation="fade-down">
               <span className="inline-block font-mono text-xs uppercase tracking-[0.2em] text-[#1D4ED8] font-bold">
-                Portfolio &amp; Case Studies
+                Selected Engineering Work
               </span>
             </ScrollReveal>
 
             <ScrollReveal animation="fade-up" delay={0.06}>
               <h1 className="text-4xl sm:text-5xl lg:text-[58px] font-heading font-black text-[#0B0D11] tracking-[-0.04em] leading-[1.05]">
-                Selected Engineering Work<span className="text-[#1D4ED8]">.</span>
+                Enterprise Systems &amp; Applications<span className="text-[#1D4ED8]">.</span>
               </h1>
             </ScrollReveal>
 
             <ScrollReveal animation="fade-up" delay={0.12}>
               <p className="text-[#4B5563] text-sm sm:text-base lg:text-lg leading-relaxed max-w-2xl">
-                Enterprise ERP platforms, AI-powered SaaS products, fleet compliance systems, and high-Lighthouse web applications. Select any project to open its case study.
+                Production ERP, hospitality accounting, financial tracking, workforce HRMS, and real-time operational software—built with strict backend integrity and clean frontend architecture.
               </p>
             </ScrollReveal>
           </div>

@@ -14,9 +14,12 @@ import AnimatedCounter from '@/components/AnimatedCounter';
 import { PORTFOLIO_DATA } from '@/data/portfolioData';
 
 export const metadata: Metadata = {
-  title: 'Sayed Shahloob P — Software Developer | Technical Project Lead | SEO Analyst',
+  title: 'Sayed Shahloob P — Full-Stack Software Developer | Technical Project Lead',
   description:
-    'Enterprise ERP, HRMS, Technical SEO, Technical Lead, and Full-Stack Software Engineering Portfolio of Sayed Shahloob P.',
+    'I build scalable enterprise applications, ERP/HRMS platforms, financial management systems and business solutions.',
+  alternates: {
+    canonical: '/',
+  },
 };
 
 export default function HomePage() {

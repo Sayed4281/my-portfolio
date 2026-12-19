@@ -21,18 +21,18 @@ const AIChatBot = () => {
 
   const quickResponses: Record<string, string> = {
     skills:
-      'Sayed specializes in Enterprise ERP architecture, Next.js 15, React, TypeScript, Node.js, PostgreSQL, Flutter, and Technical SEO. See the full matrix on /about.',
+      'Sayed specializes in Backend & API engineering (Node.js, Express.js, PostgreSQL, Prisma, Supabase, RBAC), Frontend (React, Next.js, TypeScript, Tailwind CSS), Cloud (AWS, Docker, Vercel, Cloudflare), and Technical SEO. View the full breakdown on /about.',
     experience:
-      'Sayed is Jr. Software Engineer at Hirush Global LLP, Software Developer at Pro26 LLP, and previously Application Manager at Eduthalim International. View his career timeline on /about#experience.',
+      'Sayed is Jr. Software Engineer (Technical Project Leadership) at Hirush Global LLP (Nov 2025 – Present), Part-time Software Developer at Pro26 LLP (May 2025 – Present), and previously SEO Analyst at Hirush Global LLP and Application Manager at EduTalim International. See /about#experience.',
     projects:
-      'Flagship builds include Hirush ERP (HRMS, Payroll, CRM, RBAC), AI Website SEO Auditor SaaS, and RTO FleetHub. Explore case studies on /projects.',
+      'Key projects include Hirush ERP, Hirush Global Company Finance Tracker (PWA), Brookvalley HMS, HRMS & Payroll Attendance PWA, Video Editor Showcase, and Restaurant POS & KDS. Explore them on /projects.',
     contact:
       'Reach Sayed at sayedshahloobpofficial@gmail.com, +91 9567220971 (Call/WhatsApp), or via the /contact page.',
     education:
-      'Sayed holds a B.Tech in Computer Science & Engineering (8.08 CGPA) from MEA Engineering College, Kerala.',
-    cv: "You can download Sayed's Resume directly using the 'Resume' button in the top navigation bar.",
+      'Sayed holds a B.Tech in Computer Science & Engineering (CGPA 8.08/10) from MEA Engineering College and published research at IEEE ICETI4T 2025.',
+    cv: "You can download Sayed's latest 2-page ATS CV directly using the 'Resume' button in the top navigation bar or 'Download CV' on the Home and About pages.",
     default:
-      'Got it! Ask me about Sayed’s projects, experience, tech stack, education, or contact details.',
+      'Got it! Ask me about Sayed’s projects, experience, backend & full-stack skills, education, or contact details.',
   };
 
   const sendQuery = (queryText: string) => {

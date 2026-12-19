@@ -3,9 +3,12 @@ import ContactClientView from '@/components/ContactClientView';
 import ScrollReveal from '@/components/ScrollReveal';
 
 export const metadata: Metadata = {
-  title: 'Contact & Hire — Sayed Shahloob P | Software Developer & Technical Lead',
+  title: 'Contact & Hire — Sayed Shahloob P | Full-Stack Software Developer & Technical Project Lead',
   description:
-    'Get in touch with Sayed Shahloob P for enterprise ERP projects, full-stack software development, technical SEO, or consulting inquiries.',
+    'Get in touch with Sayed Shahloob P for full-stack software development, backend architecture, enterprise ERP/HMS projects, or technical leadership roles.',
+  alternates: {
+    canonical: '/contact',
+  },
 };
 
 export default function ContactPage() {

@@ -6,6 +6,8 @@ import {
   GraduationCap,
   MapPin,
   CheckCircle2,
+  Award,
+  BookOpen,
 } from 'lucide-react';
 import ScrollReveal from '@/components/ScrollReveal';
 import AboutTechStackClient from '@/components/AboutTechStackClient';
@@ -13,13 +15,25 @@ import AboutTimelineClient from '@/components/AboutTimelineClient';
 import { PORTFOLIO_DATA } from '@/data/portfolioData';
 
 export const metadata: Metadata = {
-  title: 'About Me — Sayed Shahloob P | Software Developer & Technical Lead',
+  title: 'About — Sayed Shahloob P | Full-Stack Software Developer & Technical Project Lead',
   description:
-    'Detailed background, technical skills, professional experience timeline, and education of Sayed Shahloob P.',
+    'Background, backend and full-stack experience, leadership timeline, IEEE ICETI4T 2025 research, education, and technical skills of Sayed Shahloob P.',
+  alternates: {
+    canonical: '/about',
+  },
 };
 
 export default function AboutPage() {
-  const { personal, techStack, workExperience, education, services } = PORTFOLIO_DATA;
+  const {
+    personal,
+    techSkillGroups,
+    workExperience,
+    education,
+    services,
+    researchAndAchievements,
+    certifications,
+    languages,
+  } = PORTFOLIO_DATA;
 
   return (
     <div className="min-h-screen bg-[#F7F6F2]">
@@ -35,8 +49,8 @@ export default function AboutPage() {
               </ScrollReveal>
 
               <ScrollReveal animation="fade-up" delay={0.06}>
-                <h1 className="text-4xl sm:text-5xl lg:text-[58px] font-heading font-black text-[#0B0D11] tracking-[-0.04em] leading-[1.05]">
-                  Engineering clean, scalable software with purpose<span className="text-[#1D4ED8]">.</span>
+                <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-heading font-black text-[#0B0D11] tracking-[-0.04em] leading-[1.06]">
+                  Full-Stack Engineering &amp; Technical Project Leadership<span className="text-[#1D4ED8]">.</span>
                 </h1>
               </ScrollReveal>
 
@@ -63,12 +77,11 @@ export default function AboutPage() {
                 <div className="flex flex-wrap items-center gap-3.5 pt-2">
                   <a
                     href={personal.resumeUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    download={personal.resumeDownloadName}
                     className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-sm btn-ink"
                   >
                     <Download size={15} />
-                    <span>Download Resume</span>
+                    <span>Download CV</span>
                   </a>
                   <Link
                     href="/contact"
@@ -86,7 +99,7 @@ export default function AboutPage() {
                 <div className="aspect-[4/4.3] rounded-[1.5rem] overflow-hidden bg-[#ECEAE3]">
                   <img
                     src="/sayed.png"
-                    alt={personal.name}
+                    alt="Sayed Shahloob P portrait"
                     className="w-full h-full object-cover object-top"
                   />
                 </div>
@@ -105,10 +118,10 @@ export default function AboutPage() {
                 Career Timeline
               </span>
               <h2 className="text-3xl sm:text-4xl font-heading font-black tracking-tight leading-tight">
-                Work Experience &amp; Leadership
+                Professional Experience
               </h2>
               <p className="text-sm text-[#9CA3AF] leading-relaxed">
-                From leading ERP sprints and shipping multi-tenant systems at Hirush Global LLP to building cross-platform apps and optimizing Core Web Vitals.
+                Hands-on backend, frontend, and technical project leadership across enterprise ERP delivery, cross-platform apps, technical SEO, and UAT management.
               </p>
             </div>
 
@@ -119,10 +132,10 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 3. BONE CAPABILITIES, EDUCATION & TECH STACK */}
+      {/* 3. BONE CAPABILITIES, EDUCATION, ACHIEVEMENTS & TECH STACK */}
       <section className="py-16 sm:py-24 bg-[#F7F6F2]">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 space-y-20">
-          {/* Core Capabilities (Services) */}
+          {/* Core Capabilities */}
           <div id="capabilities" className="space-y-8">
             <div className="space-y-2">
               <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#1D4ED8] font-bold">
@@ -165,6 +178,7 @@ export default function AboutPage() {
             </div>
           </div>
 
+          {/* Education */}
           <div className="space-y-8">
             <div className="space-y-2">
               <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#1D4ED8] font-bold">
@@ -207,7 +221,79 @@ export default function AboutPage() {
             </div>
           </div>
 
+          {/* Research, Leadership & Certifications */}
           <div className="space-y-8">
+            <div className="space-y-2">
+              <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#1D4ED8] font-bold">
+                Research &amp; Leadership
+              </span>
+              <h2 className="text-3xl sm:text-4xl font-heading font-black text-[#0B0D11]">
+                Publications, Leadership &amp; Certifications
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+              {researchAndAchievements.map((item, idx) => (
+                <ScrollReveal key={item.title} animation="fade-up" delay={idx * 0.08}>
+                  <div className="studio-card p-6 h-full flex flex-col justify-between">
+                    <div>
+                      <div className="flex items-center justify-between mb-4">
+                        <div className="w-10 h-10 rounded-xl bg-[#0B0D11] text-[#B8F83D] flex items-center justify-center">
+                          <Award size={18} />
+                        </div>
+                        <span className="font-mono text-xs text-[#6B7280]">{item.period}</span>
+                      </div>
+                      <h3 className="font-heading font-bold text-base sm:text-lg text-[#0B0D11] mb-1">
+                        {item.title}
+                      </h3>
+                      <p className="text-xs font-semibold text-[#1D4ED8] mb-3">
+                        {item.organization}
+                      </p>
+                      <p className="text-xs sm:text-sm text-[#4B5563] leading-relaxed">
+                        {item.description}
+                      </p>
+                    </div>
+                  </div>
+                </ScrollReveal>
+              ))}
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-5">
+              <div className="md:col-span-8 studio-card p-6 space-y-3">
+                <div className="flex items-center gap-2 font-mono text-xs font-bold uppercase text-[#1D4ED8]">
+                  <BookOpen size={14} />
+                  <span>Certifications</span>
+                </div>
+                <ul className="space-y-2">
+                  {certifications.map((cert) => (
+                    <li key={cert} className="flex items-center gap-2 text-xs sm:text-sm text-[#0B0D11]">
+                      <CheckCircle2 size={14} className="text-[#16A34A] shrink-0" />
+                      <span>{cert}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="md:col-span-4 studio-card p-6 space-y-3">
+                <span className="font-mono text-xs font-bold uppercase text-[#1D4ED8]">
+                  Languages
+                </span>
+                <div className="flex flex-wrap gap-2 pt-1">
+                  {languages.map((lang) => (
+                    <span
+                      key={lang}
+                      className="px-3.5 py-1.5 rounded-full bg-[#F7F6F2] border border-[#E2E0D8] text-xs font-semibold text-[#0B0D11]"
+                    >
+                      {lang}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Tech Stack */}
+          <div id="technologies" className="space-y-8">
             <div className="space-y-2">
               <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#1D4ED8] font-bold">
                 Tech Stack
@@ -217,7 +303,7 @@ export default function AboutPage() {
               </h2>
             </div>
 
-            <AboutTechStackClient techStack={techStack} />
+            <AboutTechStackClient techSkillGroups={techSkillGroups} />
           </div>
         </div>
       </section>

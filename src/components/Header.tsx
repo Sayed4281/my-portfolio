@@ -87,8 +87,7 @@ export default function Header() {
         <div className="hidden md:flex items-center gap-3">
           <a
             href={PORTFOLIO_DATA.personal.resumeUrl}
-            target="_blank"
-            rel="noopener noreferrer"
+            download={PORTFOLIO_DATA.personal.resumeDownloadName}
             className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-mono font-semibold text-[#0B0D11] border border-[#D5D2C8] hover:border-[#0B0D11] bg-white/70 transition-all"
           >
             <FileText size={14} />
@@ -158,8 +157,7 @@ export default function Header() {
               <div className="pt-4 mt-4 border-t border-[#E2E0D8] grid grid-cols-2 gap-3">
                 <a
                   href={PORTFOLIO_DATA.personal.resumeUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  download={PORTFOLIO_DATA.personal.resumeDownloadName}
                   className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm btn-outline-ink"
                 >
                   <FileText size={15} />

@@ -37,7 +37,7 @@ export default function BrandLogo({
               dark ? 'text-[#9CA3AF]' : 'text-[#6B7280]'
             }`}
           >
-            Full Stack &bull; Tech Lead
+            Full-Stack Dev &bull; Tech Lead
           </span>
         </div>
       )}

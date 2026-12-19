@@ -1,8 +1,8 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import { useRef } from 'react';
 import Link from 'next/link';
-import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import {
   ArrowUpRight,
   ArrowDown,
@@ -20,15 +20,7 @@ interface HomeHeroClientProps {
   personal: typeof PORTFOLIO_DATA.personal;
 }
 
-const ROLES = [
-  'Full Stack Developer',
-  'Technical Project Lead',
-  'Enterprise ERP Architect',
-  'Technical SEO Analyst',
-];
-
 export default function HomeHeroClient({ personal }: HomeHeroClientProps) {
-  const [roleIndex, setRoleIndex] = useState(0);
   const heroRef = useRef<HTMLElement>(null);
 
   const { scrollYProgress } = useScroll({
@@ -41,13 +33,6 @@ export default function HomeHeroClient({ personal }: HomeHeroClientProps) {
   const innerImgScale = useTransform(scrollYProgress, [0, 1], [1.04, 1]);
   const textY = useTransform(scrollYProgress, [0, 1], [0, -28]);
   const textOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0.35]);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setRoleIndex((prev) => (prev + 1) % ROLES.length);
-    }, 2800);
-    return () => clearInterval(interval);
-  }, []);
 
   return (
     <section
@@ -70,47 +55,31 @@ export default function HomeHeroClient({ personal }: HomeHeroClientProps) {
               </span>
               <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-[#E2E0D8] text-[#4B5563] text-xs font-mono">
                 <MapPin size={12} className="text-[#1D4ED8]" />
-                Kerala, India
+                Perinthalmanna, Kerala
               </span>
             </motion.div>
 
             {/* Masked Display Headline */}
-            <div className="space-y-2">
+            <div className="space-y-2.5">
               <div className="overflow-hidden">
                 <motion.h1
                   initial={{ y: '100%' }}
                   animate={{ y: 0 }}
                   transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-                  className="text-4xl sm:text-6xl lg:text-[68px] font-heading font-black text-[#0B0D11] tracking-[-0.04em] leading-[1.02]"
+                  className="text-4xl sm:text-6xl lg:text-[66px] font-heading font-black text-[#0B0D11] tracking-[-0.04em] leading-[1.02]"
                 >
                   Sayed Shahloob P<span className="text-[#1D4ED8]">.</span>
                 </motion.h1>
               </div>
 
-              <motion.div
+              <motion.p
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.55, delay: 0.14 }}
-                className="flex flex-wrap items-center gap-2.5 pt-2"
+                className="text-base sm:text-xl font-heading font-extrabold text-[#1D4ED8]"
               >
-                <span className="text-base sm:text-xl font-medium text-[#4B5563]">
-                  Engineering products as a
-                </span>
-                <div className="relative h-8 sm:h-9 flex items-center overflow-hidden">
-                  <AnimatePresence mode="wait">
-                    <motion.span
-                      key={ROLES[roleIndex]}
-                      initial={{ opacity: 0, y: 14 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -14 }}
-                      transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-                      className="text-base sm:text-xl font-heading font-extrabold text-[#1D4ED8]"
-                    >
-                      {ROLES[roleIndex]}
-                    </motion.span>
-                  </AnimatePresence>
-                </div>
-              </motion.div>
+                {personal.title}
+              </motion.p>
             </div>
 
             <motion.p
@@ -144,8 +113,7 @@ export default function HomeHeroClient({ personal }: HomeHeroClientProps) {
 
               <a
                 href={personal.resumeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+                download={personal.resumeDownloadName}
                 className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-sm btn-outline-ink"
               >
                 <Download size={15} />
@@ -203,7 +171,7 @@ export default function HomeHeroClient({ personal }: HomeHeroClientProps) {
                 <motion.img
                   style={{ scale: innerImgScale }}
                   src={personal.photoUrl}
-                  alt={personal.name}
+                  alt="Sayed Shahloob P — Full-Stack Software Developer and Technical Project Lead"
                   className="w-full h-full object-cover object-top"
                 />
               </div>
@@ -214,11 +182,11 @@ export default function HomeHeroClient({ personal }: HomeHeroClientProps) {
                     Current Role
                   </p>
                   <p className="font-heading font-bold text-sm text-[#0B0D11]">
-                    Jr. Software Engineer &bull; Hirush Global
+                    Jr. Software Engineer &bull; Hirush Global LLP
                   </p>
                 </div>
                 <span className="px-3 py-1 rounded-full bg-[#B8F83D] text-[#0B0D11] font-mono text-xs font-bold shrink-0">
-                  98+ SEO
+                  Tech Lead
                 </span>
               </div>
             </div>
