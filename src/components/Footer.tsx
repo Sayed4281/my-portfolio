@@ -71,11 +71,20 @@ export default function Footer() {
           <div className="lg:col-span-5 space-y-4">
             <BrandLogo dark />
             <p className="text-sm text-[#9CA3AF] leading-relaxed max-w-sm">
-              Full-Stack Software Developer, Technical Project Lead, and SEO Analyst crafting scalable enterprise systems and high-craft web products.
+              Full-Stack Software Developer and Technical Project Lead engineering enterprise ERP/HMS platforms, backend REST APIs, and scalable web applications.
             </p>
-            <div className="inline-flex items-center gap-2 text-xs font-mono text-[#D1D5DB]">
-              <MapPin size={14} className="text-[#B8F83D] shrink-0" />
-              <span>{personal.location}</span>
+            <div className="flex flex-wrap items-center gap-4">
+              <div className="inline-flex items-center gap-2 text-xs font-mono text-[#D1D5DB]">
+                <MapPin size={14} className="text-[#B8F83D] shrink-0" />
+                <span>{personal.location}</span>
+              </div>
+              <a
+                href={personal.resumeUrl}
+                download={personal.resumeDownloadName}
+                className="text-xs font-mono text-[#B8F83D] hover:underline"
+              >
+                Download CV (PDF) &rarr;
+              </a>
             </div>
           </div>
 

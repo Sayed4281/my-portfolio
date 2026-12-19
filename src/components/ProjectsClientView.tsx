@@ -71,7 +71,7 @@ export default function ProjectsClientView({ projects }: ProjectsClientViewProps
                   className="py-12 sm:py-16 lg:py-20 first:pt-2"
                 >
                   <div className="grid lg:grid-cols-12 gap-8 lg:gap-14 items-center">
-                    {/* Image Side (Unboxed) */}
+                    {/* Image Side */}
                     <div
                       className={`lg:col-span-7 ${
                         isReversed ? 'lg:order-2' : 'lg:order-1'
@@ -85,9 +85,9 @@ export default function ProjectsClientView({ projects }: ProjectsClientViewProps
                       </div>
                     </div>
 
-                    {/* Editorial Content Side (Unboxed) */}
+                    {/* Editorial Content Side */}
                     <div
-                      className={`lg:col-span-5 space-y-5 ${
+                      className={`lg:col-span-5 space-y-4 ${
                         isReversed ? 'lg:order-1' : 'lg:order-2'
                       }`}
                     >
@@ -100,17 +100,33 @@ export default function ProjectsClientView({ projects }: ProjectsClientViewProps
                         </span>
                       </div>
 
-                      <h2 className="font-heading font-black text-2xl sm:text-3xl lg:text-[34px] text-[#0B0D11] tracking-tight leading-[1.12]">
+                      <h2 className="font-heading font-black text-2xl sm:text-3xl lg:text-[32px] text-[#0B0D11] tracking-tight leading-[1.12]">
                         {project.title}
                       </h2>
 
-                      <p className="text-sm sm:text-base text-[#4B5563] leading-relaxed">
+                      <p className="text-sm text-[#4B5563] leading-relaxed">
                         {project.summary}
                       </p>
 
-                      {/* Key Modules */}
+                      {/* Business Problem, Solution & Contribution */}
+                      <div className="space-y-2 pt-1 text-xs text-[#4B5563] leading-relaxed border-t border-[#E2E0D8]">
+                        <p className="pt-2.5">
+                          <span className="font-mono font-bold text-[#0B0D11] uppercase">Problem: </span>
+                          {project.problem}
+                        </p>
+                        <p>
+                          <span className="font-mono font-bold text-[#0B0D11] uppercase">Solution: </span>
+                          {project.architecture}
+                        </p>
+                        <p>
+                          <span className="font-mono font-bold text-[#1D4ED8] uppercase">Contribution: </span>
+                          {project.role}
+                        </p>
+                      </div>
+
+                      {/* Major Functionalities */}
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pt-1">
-                        {project.modules.slice(0, 4).map((mod) => (
+                        {project.modules.map((mod) => (
                           <div
                             key={mod}
                             className="flex items-center gap-2 text-xs text-[#0B0D11]"
@@ -121,9 +137,9 @@ export default function ProjectsClientView({ projects }: ProjectsClientViewProps
                         ))}
                       </div>
 
-                      {/* Clean Tech List */}
-                      <div className="flex flex-wrap gap-x-4 gap-y-1.5 font-mono text-xs text-[#4B5563] pt-1">
-                        {project.technologies.slice(0, 5).map((tech) => (
+                      {/* Technology Stack */}
+                      <div className="flex flex-wrap gap-x-3.5 gap-y-1.5 font-mono text-xs text-[#4B5563] pt-1">
+                        {project.technologies.map((tech) => (
                           <span key={tech} className="inline-flex items-center gap-1.5">
                             <span className="w-1 h-1 rounded-full bg-[#1D4ED8]" />
                             <span>{tech}</span>
@@ -131,7 +147,7 @@ export default function ProjectsClientView({ projects }: ProjectsClientViewProps
                         ))}
                       </div>
 
-                      {/* Actions */}
+                      {/* Live Link */}
                       {project.link && (
                         <div className="pt-2 flex flex-wrap items-center gap-3">
                           <a
