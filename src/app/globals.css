@@ -111,3 +111,20 @@
     font-family: 'Caveat', cursive;
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .page-enter, .section-enter { animation: enter 320ms ease-out backwards; }
+  @keyframes enter {
+    from { transform: translateY(8px); opacity: .85; }
+    to { transform: none; opacity: 1; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html, html.scroll-smooth { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+:focus-visible { outline: 3px solid #2563eb; outline-offset: 4px; }

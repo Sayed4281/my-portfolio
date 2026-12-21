@@ -1,87 +1,30 @@
-# Sayed Shahloob P — Executive Portfolio
+# Sayed Shahloob P — Developer portfolio
 
-[![Next.js](https://img.shields.io/badge/Next.js-14.2.15-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)](https://nextjs.org/)
-[![React](https://img.shields.io/badge/React-18.3-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.2-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4-38B2AC?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
-[![Framer Motion](https://img.shields.io/badge/Framer_Motion-10.16-0055FF?style=for-the-badge&logo=framer&logoColor=white)](https://www.framer.com/motion/)
-[![Vercel](https://img.shields.io/badge/Vercel-Deployed-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://sayedshahloobp-portfolio.vercel.app/)
+[Live portfolio](https://sayedshahloobp-portfolio.vercel.app/)
 
-A state-of-the-art, high-performance executive portfolio designed and engineered for **Sayed Shahloob P** — Software Developer, Technical Lead, and Business Analyst. Built on **Next.js 14 App Router**, featuring custom physics animations, 3D card tilt shaders, scroll-driven timeline beams, and server-side Nodemailer integration.
+A Next.js App Router site with TypeScript, Tailwind CSS and Framer Motion. The homepage features selected projects. Visitors can filter the full portfolio and open a static case study for each project.
 
-🌐 **Live Website**: [https://sayedshahloobp-portfolio.vercel.app/](https://sayedshahloobp-portfolio.vercel.app/)
+## Updating content
 
----
+- Edit `src/data/portfolioData.ts` for projects, experience and contact links. Set `isFeatured` to include a project on the homepage.
+- Keep each project ID unique and stable. It forms the URL at `/projects/[id]`.
+- Store screenshots and the downloadable CV in `public/`.
+- The quick-answer assistant uses local responses in `src/components/AIChatBot.tsx`.
 
-## ✨ Key Features & Capabilities
+## Checks
 
-- 🚀 **Next.js 14 App Router Architecture**: Built with Next.js App Router, React 18, and server-side API routes for optimal speed and SEO performance.
-- 🎨 **Ultra-Premium Dark Mode Aesthetics**: Tailored corporate color palette (`#0B1220`, `#0E1726`, `#172033`), subtle glassmorphism backdrop blurs, ambient radial glows, and grid overlays.
-- ⚡ **Interactive 3D Card Tilt (`TiltCard`)**: Physics-based mouse tracking rotation with dynamic radial cursor glare shaders applied across project, capability, and experience cards.
-- 🧲 **Magnetic Mouse Pull Buttons (`MagneticButton`)**: Spring physics buttons that dynamically pull toward the user's cursor on hover.
-- 📈 **Scroll-Driven Timeline Progress (`Experience`)**: A vertical cyan gradient beam that fills downwards dynamically (`scaleY`) as you scroll, illuminating milestone nodes with pulsing light indicators.
-- 📧 **Server-Side Nodemailer Email API (`/api/contact`)**: Secure contact form handler using Next.js API Route and Gmail App Password dispatch to `sayedshahloobpofficial@gmail.com`.
-- 📱 **100% Fluid & Mobile-Responsive Layout**: Optimized for all device viewports from mobile smartphones to ultra-wide desktop monitors.
-- 🔍 **SEO & Core Web Vitals Optimization**: Automated metadata, JSON-LD schema markup readiness, open-graph tags, and custom favicon.
+Run `npm run lint`, `npm run typecheck`, `npm test` and `npm run build` before publishing. The contact tests mock Nodemailer and send no email.
 
----
+## Contact form
 
-## 🛠️ Technology Stack
+The server accepts name, email, subject and message. Set the Gmail sender and app password in local or hosting environment variables. Set `EMAIL_TO` to override the recipient, which defaults to the sender. Keep credentials out of Git. Without a password the API returns 503 and the direct contact links remain available.
 
-| Layer | Technology |
-| :--- | :--- |
-| **Framework** | [Next.js 14](https://nextjs.org/) (App Router & API Routes) |
-| **Language** | [TypeScript](https://www.typescriptlang.org/) |
-| **UI Styling** | [Tailwind CSS](https://tailwindcss.com/) & Vanilla CSS Tokens |
-| **Animations** | [Framer Motion](https://www.framer.com/motion/) |
-| **Icons** | [Lucide React](https://lucide.dev/) |
-| **Email Service** | [Nodemailer](https://nodemailer.com/) |
-| **Deployment** | [Vercel](https://vercel.com/) |
-
----
-
-## 📁 Repository Structure
-
-```text
-my-portfolio/
-├── public/
-├── src/
-│   ├── app/
-│   │   ├── api/
-│   │   │   └── contact/
-│   │   │       └── route.ts         # Nodemailer POST API route handler
-│   │   ├── globals.css              # Corporate glassmorphism & scrollbar styles
-│   │   ├── layout.tsx               # Root layout, metadata & favicon
-│   │   ├── page.tsx                 # Home page assembling all sections
-│   │   └── not-found.tsx            # Custom 404 page
-│   └── components/
-│       ├── About.tsx                # Professional summary & stat counter overlay
-│       ├── Contact.tsx              # Interactive contact form & social links
-│       ├── CustomCursor.tsx         # Dual-layer spring physics cursor
-│       ├── Experience.tsx           # Scroll-progress vertical timeline
-│       ├── Header.tsx               # Glassmorphism navbar & scroll spy
-│       ├── Hero.tsx                 # Parallax hero showcase & CTA buttons
-│       ├── HowIWork.tsx             # 6-Step methodology grid
-│       ├── LeadershipManagement.tsx # Operational competencies
-│       ├── MagneticButton.tsx       # Spring magnetic pull wrapper
-│       ├── Preloader.tsx            # Glowing orbital avatar preloader
-│       ├── Projects.tsx             # Filterable project portfolio grid & modal
-│       ├── Skills.tsx               # Technical competencies grid
-│       ├── TiltCard.tsx             # 3D mouse tilt with dynamic glare shader
-│       └── WhatIDo.tsx              # Core capability cards
-├── .env.local                       # Environment variables (Git-ignored)
-├── next.config.mjs                  # Next.js configuration
-├── package.json                     # Project scripts and dependencies
-├── tsconfig.json                    # TypeScript configuration
-└── README.md                        # Documentation
-```
-
----
+The in-memory rate limit allows five requests per minute per client on each server instance when the Vercel proxy identifier is available. Other environments share a fallback bucket. For shared limits across instances, configure throttling at the hosting layer.
 
 ## 🚀 Getting Started
 
 ### Prerequisites
-- **Node.js**: `v18.x` or higher
+- **Node.js**: `v22.x` or higher
 - **npm**: `v9.x` or higher
 
 ### Installation
@@ -134,7 +77,7 @@ my-portfolio/
 ## 📬 Contact & Connect
 
 - **Name**: Sayed Shahloob P
-- **Role**: Software Developer / Technical Lead / Business Analyst
+- **Role**: Full-Stack Software Developer / Technical Project Lead
 - **Email**: [sayedshahloobpofficial@gmail.com](mailto:sayedshahloobpofficial@gmail.com)
 - **Phone / WhatsApp**: [+91 9567220971](https://wa.me/919567220971)
 - **GitHub**: [github.com/Sayed4281](https://github.com/Sayed4281)

@@ -71,10 +71,10 @@ export default function ContactClientView() {
           message: data.error || 'Failed to send message. Please try again.',
         });
       }
-    } catch (err: any) {
+    } catch {
       setFeedback({
         type: 'error',
-        message: err?.message || 'Network error occurred. Please check your connection and try again.',
+        message: 'Network error occurred. Please check your connection and try again.',
       });
     } finally {
       setIsSubmitting(false);
@@ -87,7 +87,7 @@ export default function ContactClientView() {
         <div className="grid lg:grid-cols-12 gap-8 items-start">
           {/* Left: Deep Ink Direct Channels Card */}
           <motion.div
-            initial={{ opacity: 0, x: -20 }}
+            initial={false}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
@@ -174,7 +174,7 @@ export default function ContactClientView() {
 
           {/* Right: Studio White Architectural Form */}
           <motion.div
-            initial={{ opacity: 0, x: 20 }}
+            initial={false}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.5, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
@@ -190,27 +190,27 @@ export default function ContactClientView() {
                 </p>
               </div>
 
-              <form ref={formRef} onSubmit={handleSubmit} className="space-y-4">
+              <form method="post" action="/api/contact" ref={formRef} onSubmit={handleSubmit} className="space-y-4">
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-mono font-semibold text-[#0B0D11] uppercase mb-1.5">
+                    <label htmlFor="name" className="block text-xs font-mono font-semibold text-[#0B0D11] uppercase mb-1.5">
                       Your Name *
                     </label>
                     <input
                       type="text"
-                      name="name"
+                      name="name" id="name" maxLength={100}
                       required
                       placeholder="John Doe"
                       className="w-full px-4 py-3 rounded-xl bg-[#F7F6F2] border border-[#E2E0D8] focus:border-[#0B0D11] text-sm text-[#0B0D11] placeholder:text-[#6B7280] focus:outline-none transition-colors"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-mono font-semibold text-[#0B0D11] uppercase mb-1.5">
+                    <label htmlFor="email" className="block text-xs font-mono font-semibold text-[#0B0D11] uppercase mb-1.5">
                       Email Address *
                     </label>
                     <input
                       type="email"
-                      name="email"
+                      name="email" id="email" maxLength={254}
                       required
                       placeholder="john@company.com"
                       className="w-full px-4 py-3 rounded-xl bg-[#F7F6F2] border border-[#E2E0D8] focus:border-[#0B0D11] text-sm text-[#0B0D11] placeholder:text-[#6B7280] focus:outline-none transition-colors"
@@ -219,12 +219,12 @@ export default function ContactClientView() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-mono font-semibold text-[#0B0D11] uppercase mb-1.5">
+                  <label htmlFor="subject" className="block text-xs font-mono font-semibold text-[#0B0D11] uppercase mb-1.5">
                     Subject *
                   </label>
                   <input
                     type="text"
-                    name="subject"
+                    name="subject" id="subject" maxLength={160}
                     required
                     placeholder="ERP Project / Full-Stack Role / SEO Audit"
                     className="w-full px-4 py-3 rounded-xl bg-[#F7F6F2] border border-[#E2E0D8] focus:border-[#0B0D11] text-sm text-[#0B0D11] placeholder:text-[#6B7280] focus:outline-none transition-colors"
@@ -232,11 +232,11 @@ export default function ContactClientView() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-mono font-semibold text-[#0B0D11] uppercase mb-1.5">
+                  <label htmlFor="message" className="block text-xs font-mono font-semibold text-[#0B0D11] uppercase mb-1.5">
                     Project Details *
                   </label>
                   <textarea
-                    name="message"
+                    name="message" id="message" maxLength={4000}
                     rows={5}
                     required
                     placeholder="Tell me about your goals, timeline, and requirements..."
@@ -244,9 +244,10 @@ export default function ContactClientView() {
                   />
                 </div>
 
-                {feedback.type && (
+                <div aria-live="polite">
+                  {feedback.type && (
                   <motion.div
-                    initial={{ opacity: 0, y: 6 }}
+                    initial={false}
                     animate={{ opacity: 1, y: 0 }}
                     className={`p-3.5 rounded-xl flex items-start gap-2.5 text-xs sm:text-sm ${
                       feedback.type === 'success'
@@ -261,8 +262,8 @@ export default function ContactClientView() {
                     )}
                     <span>{feedback.message}</span>
                   </motion.div>
-                )}
-
+                  )}
+                </div>
                 <div className="pt-2">
                   <MagneticButton strength={16} className="w-full sm:w-auto">
                     <button

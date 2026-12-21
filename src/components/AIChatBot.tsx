@@ -1,5 +1,7 @@
 'use client';
 
+import Link from 'next/link';
+import { PORTFOLIO_DATA } from '@/data/portfolioData';
 import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Send, Sparkles, MessageSquare, ChevronRight } from 'lucide-react';
@@ -62,11 +64,11 @@ const AIChatBot = () => {
   };
 
   const suggestionChips = [
-    'Hirush ERP Details',
+
     'Technical Stack',
     'Work Experience',
     'Contact Information',
-    'Download Resume',
+
   ];
 
   return (
@@ -77,7 +79,7 @@ const AIChatBot = () => {
         initial={{ opacity: 0, scale: 0 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ type: 'spring', delay: 0.8 }}
-        aria-label="Toggle Assistant"
+        aria-expanded={isOpen} aria-label="Toggle Assistant"
       >
         <AnimatePresence mode="wait">
           {isOpen ? (
@@ -109,7 +111,7 @@ const AIChatBot = () => {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 18, scale: 0.96 }}
             transition={{ duration: 0.2 }}
-            className="fixed bottom-24 right-4 sm:right-8 z-50 w-[calc(100vw-2rem)] sm:w-[375px] rounded-2xl bg-white border border-[#E2E0D8] shadow-[0_24px_60px_rgba(11,13,17,0.18)] overflow-hidden flex flex-col max-h-[500px]"
+            className="fixed bottom-24 right-4 sm:right-8 z-50 w-[calc(100vw-2rem)] sm:w-[375px] rounded-2xl bg-white border border-[#E2E0D8] shadow-[0_24px_60px_rgba(11,13,17,0.18)] overflow-hidden flex flex-col max-h-[min(500px,calc(100dvh-7rem))]"
           >
             <div className="px-4 py-3.5 bg-[#0B0D11] text-[#F7F6F2] flex items-center justify-between">
               <div className="flex items-center gap-2.5">
@@ -118,7 +120,7 @@ const AIChatBot = () => {
                 </div>
                 <div>
                   <h4 className="text-sm font-heading font-bold">Sayed&apos;s Assistant</h4>
-                  <p className="text-[11px] font-mono text-[#B8F83D]">Online</p>
+                  <p className="text-[11px] font-mono text-[#B8F83D]">Quick answers</p>
                 </div>
               </div>
               <button
@@ -130,7 +132,7 @@ const AIChatBot = () => {
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto p-4 space-y-3 min-h-[210px] bg-[#F7F6F2]">
+            <div className="flex-1 overflow-y-auto p-4 space-y-3 min-h-0 bg-[#F7F6F2]">
               {messages.map((msg, idx) => (
                 <div key={idx} className={`flex ${msg.type === 'user' ? 'justify-end' : 'justify-start'}`}>
                   <div
@@ -148,7 +150,10 @@ const AIChatBot = () => {
             </div>
 
             <div className="px-3 py-2 bg-white border-t border-[#E2E0D8] flex gap-1.5 overflow-x-auto">
-              {suggestionChips.map((chip) => (
+              <Link href="/projects/hirush-erp" onClick={() => setIsOpen(false)} className="shrink-0 text-xs font-semibold text-blue-700 self-center">Hirush ERP ↗</Link>
+                <a href={PORTFOLIO_DATA.personal.resumeUrl} download className="shrink-0 text-xs font-semibold text-blue-700 self-center">Download CV ↓</a>
+                <Link href="/contact" onClick={() => setIsOpen(false)} className="shrink-0 text-xs font-semibold text-blue-700 self-center">Contact ↗</Link>
+                {suggestionChips.map((chip) => (
                 <button
                   key={chip}
                   onClick={() => sendQuery(chip)}
@@ -171,7 +176,7 @@ const AIChatBot = () => {
                     sendQuery(input);
                   }
                 }}
-                placeholder="Ask about projects, stack, or hire..."
+                aria-label="Ask a question" placeholder="Ask about projects, stack, or hire..."
                 className="flex-1 bg-[#F7F6F2] border border-[#E2E0D8] focus:border-[#0B0D11] rounded-xl px-3.5 py-2 text-xs sm:text-sm text-[#0B0D11] placeholder:text-[#6B7280] focus:outline-none"
               />
               <button

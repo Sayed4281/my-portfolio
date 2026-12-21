@@ -166,7 +166,7 @@ export default function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#9CA3AF]">
+        <div className="pt-6 sm:pr-24 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#9CA3AF]">
           <p>
             &copy; {currentYear} <span className="text-[#F7F6F2] font-semibold">Sayed Shahloob P</span>. All rights reserved.
           </p>

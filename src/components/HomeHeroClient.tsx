@@ -1,11 +1,8 @@
-'use client';
-
-import { useRef } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
-import { motion, useScroll, useTransform } from 'framer-motion';
+
 import {
   ArrowUpRight,
-  ArrowDown,
   Download,
   Github,
   Linkedin,
@@ -21,34 +18,14 @@ interface HomeHeroClientProps {
 }
 
 export default function HomeHeroClient({ personal }: HomeHeroClientProps) {
-  const heroRef = useRef<HTMLElement>(null);
-
-  const { scrollYProgress } = useScroll({
-    target: heroRef,
-    offset: ['start start', 'end start'],
-  });
-
-  const imageY = useTransform(scrollYProgress, [0, 1], [0, 64]);
-  const cardScale = useTransform(scrollYProgress, [0, 1], [1, 0.94]);
-  const innerImgScale = useTransform(scrollYProgress, [0, 1], [1.04, 1]);
-  const textY = useTransform(scrollYProgress, [0, 1], [0, -28]);
-  const textOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0.35]);
 
   return (
-    <section
-      ref={heroRef}
-      className="relative pt-8 pb-14 sm:pt-14 sm:pb-20 lg:pt-18 lg:pb-24 bg-[#F7F6F2] overflow-hidden"
-    >
+    <section className="relative pt-8 pb-14 sm:pt-14 sm:pb-20 lg:pt-12 lg:pb-14 bg-[#F7F6F2] overflow-hidden">
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6">
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left Column: Kinetic Editorial Typography */}
-          <motion.div style={{ y: textY, opacity: textOpacity }} className="lg:col-span-7 space-y-6">
-            <motion.div
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-              className="flex flex-wrap items-center gap-3"
-            >
+          <div className="lg:col-span-7 space-y-6">
+            <div className="flex flex-wrap items-center gap-3">
               <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0B0D11] text-[#F7F6F2] text-xs font-mono font-medium">
                 <span className="w-2 h-2 rounded-full bg-[#B8F83D] animate-pulse" />
                 {personal.availability}
@@ -57,53 +34,33 @@ export default function HomeHeroClient({ personal }: HomeHeroClientProps) {
                 <MapPin size={12} className="text-[#1D4ED8]" />
                 Perinthalmanna, Kerala
               </span>
-            </motion.div>
+            </div>
 
             {/* Masked Display Headline */}
             <div className="space-y-2.5">
               <div className="overflow-hidden">
-                <motion.h1
-                  initial={{ y: '100%' }}
-                  animate={{ y: 0 }}
-                  transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-                  className="text-4xl sm:text-6xl lg:text-[66px] font-heading font-black text-[#0B0D11] tracking-[-0.04em] leading-[1.02]"
-                >
+                <h1 className="text-4xl sm:text-6xl lg:text-[66px] font-heading font-black text-[#0B0D11] tracking-[-0.04em] leading-[1.02]">
                   Sayed Shahloob P<span className="text-[#1D4ED8]">.</span>
-                </motion.h1>
+                </h1>
               </div>
 
-              <motion.p
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.55, delay: 0.14 }}
-                className="text-base sm:text-xl font-heading font-extrabold text-[#1D4ED8]"
-              >
+              <p className="text-base sm:text-xl font-heading font-extrabold text-[#1D4ED8]">
                 {personal.title}
-              </motion.p>
+              </p>
             </div>
 
-            <motion.p
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.22 }}
-              className="text-sm sm:text-base lg:text-[17px] text-[#4B5563] leading-relaxed max-w-2xl"
-            >
-              {personal.bio}
-            </motion.p>
+            <p className="text-sm sm:text-base lg:text-[17px] text-[#4B5563] leading-relaxed max-w-2xl">
+              I build software for hotel bookings, payroll and accounting. I design the databases and APIs, build the interfaces and guide teams through release.
+            </p>
 
             {/* CTAs */}
-            <motion.div
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.28 }}
-              className="flex flex-wrap items-center gap-3.5 pt-2"
-            >
-              <MagneticButton strength={20}>
+            <div className="flex flex-wrap items-center gap-3.5 pt-2">
+              <MagneticButton strength={8}>
                 <Link
                   href="/projects"
-                  className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-sm btn-ink group"
+                  className="inline-flex items-center gap-2 px-4 sm:px-7 py-3.5 rounded-full text-sm btn-ink group"
                 >
-                  <span>Explore Work</span>
+                  <span>View Projects</span>
                   <ArrowUpRight
                     size={16}
                     className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
@@ -114,27 +71,15 @@ export default function HomeHeroClient({ personal }: HomeHeroClientProps) {
               <a
                 href={personal.resumeUrl}
                 download={personal.resumeDownloadName}
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-sm btn-outline-ink"
+                className="inline-flex items-center gap-2 px-4 sm:px-6 py-3.5 rounded-full text-sm btn-outline-ink"
               >
                 <Download size={15} />
                 <span>Download CV</span>
               </a>
-
-              <Link
-                href="/contact"
-                className="inline-flex items-center gap-1 px-3 py-3 text-sm font-semibold text-[#0B0D11] hover:text-[#1D4ED8] transition-colors underline underline-offset-4 decoration-[#D5D2C8] hover:decoration-[#1D4ED8]"
-              >
-                Let&apos;s Talk
-              </Link>
-            </motion.div>
+            </div>
 
             {/* Social Row */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.55, delay: 0.35 }}
-              className="flex items-center gap-2.5 pt-3"
-            >
+            <div className="flex items-center gap-2.5 pt-3">
               {[
                 { icon: Github, href: personal.socials.github, label: 'GitHub' },
                 { icon: Linkedin, href: personal.socials.linkedin, label: 'LinkedIn' },
@@ -155,24 +100,17 @@ export default function HomeHeroClient({ personal }: HomeHeroClientProps) {
                   </a>
                 );
               })}
-            </motion.div>
-          </motion.div>
+            </div>
+          </div>
 
-          {/* Right Column: Scroll-Parallax Portrait Frame */}
-          <motion.div
-            style={{ y: imageY, scale: cardScale }}
-            initial={{ opacity: 0, scale: 0.96 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.75, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-5"
-          >
+          {/* Right Column: Portrait */}
+          <div className="lg:col-span-5 max-w-[540px] w-full mx-auto">
             <div className="relative rounded-[2rem] bg-white border border-[#E2E0D8] p-3.5 sm:p-4 shadow-[0_28px_64px_-24px_rgba(11,13,17,0.14)]">
               <div className="relative aspect-[4/4.5] rounded-[1.5rem] overflow-hidden bg-[#ECEAE3]">
-                <motion.img
-                  style={{ scale: innerImgScale }}
+                <Image fill priority sizes="(min-width: 1024px) 460px, (min-width: 640px) 540px, 90vw"
                   src={personal.photoUrl}
                   alt="Sayed Shahloob P — Full-Stack Software Developer and Technical Project Lead"
-                  className="w-full h-full object-cover object-top"
+                  className="w-full h-full object-cover object-[50%_32%] scale-[1.15]"
                 />
               </div>
 
@@ -186,29 +124,12 @@ export default function HomeHeroClient({ personal }: HomeHeroClientProps) {
                   </p>
                 </div>
                 <span className="px-3 py-1 rounded-full bg-[#B8F83D] text-[#0B0D11] font-mono text-xs font-bold shrink-0">
-                  Tech Lead
+                  Full-time
                 </span>
               </div>
             </div>
-          </motion.div>
+          </div>
         </div>
-
-        {/* Scroll Cue */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.6 }}
-          className="hidden sm:flex items-center gap-2 pt-10 text-xs font-mono text-[#6B7280]"
-        >
-          <motion.span
-            animate={{ y: [0, 4, 0] }}
-            transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
-            className="w-6 h-6 rounded-full border border-[#D5D2C8] flex items-center justify-center text-[#0B0D11]"
-          >
-            <ArrowDown size={12} />
-          </motion.span>
-          <span>Scroll to explore selected work</span>
-        </motion.div>
       </div>
     </section>
   );

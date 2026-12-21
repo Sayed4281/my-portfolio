@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: 'Contact & Hire — Sayed Shahloob P | Full-Stack Software Developer & Technical Project Lead',
   description:
     'Get in touch with Sayed Shahloob P for full-stack software development, backend architecture, enterprise ERP/HMS projects, or technical leadership roles.',
+  openGraph: { url: '/contact', title: 'Contact — Sayed Shahloob P', images: ['/sayed.png'] },
   alternates: {
     canonical: '/contact',
   },
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <div className="min-h-screen bg-[#F7F6F2]">
-      <section className="pt-12 sm:pt-18 pb-12 sm:pb-16">
+      <section className="pt-12 sm:pt-16 pb-12 sm:pb-16">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6">
           <div className="max-w-3xl space-y-5">
             <ScrollReveal animation="fade-down">

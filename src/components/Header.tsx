@@ -37,9 +37,23 @@ export default function Header() {
   }, [pathname]);
 
   useEffect(() => {
-    document.body.style.overflow = mobileMenuOpen ? 'hidden' : 'unset';
+    if (!mobileMenuOpen) return;
+    const desktop = window.matchMedia('(min-width: 1024px)');
+    const close = () => setMobileMenuOpen(false);
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        close();
+        document.getElementById('menu-toggle')?.focus();
+      }
+    };
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    desktop.addEventListener('change', close);
+    window.addEventListener('keydown', onKey);
     return () => {
-      document.body.style.overflow = 'unset';
+      document.body.style.overflow = previous;
+      desktop.removeEventListener('change', close);
+      window.removeEventListener('keydown', onKey);
     };
   }, [mobileMenuOpen]);
 
@@ -59,13 +73,13 @@ export default function Header() {
         <BrandLogo />
 
         {/* Center Navigation Pill */}
-        <nav className="hidden md:flex items-center gap-1 p-1.5 rounded-full bg-[#ECEAE3]/90 border border-[#DFDDD4]">
+        <nav className="hidden lg:flex items-center gap-1 p-1.5 rounded-full bg-[#ECEAE3]/90 border border-[#DFDDD4]">
           {navLinks.map((item) => {
             const active = isActive(item.href);
             return (
               <Link
                 key={item.name}
-                href={item.href}
+                href={item.href} aria-current={active ? 'page' : undefined}
                 className={`relative px-4 py-1.5 rounded-full text-sm font-semibold transition-colors duration-200 ${
                   active ? 'text-[#F7F6F2]' : 'text-[#4B5563] hover:text-[#0B0D11]'
                 }`}
@@ -84,7 +98,7 @@ export default function Header() {
         </nav>
 
         {/* Right Actions */}
-        <div className="hidden md:flex items-center gap-3">
+        <div className="hidden lg:flex items-center gap-3">
           <a
             href={PORTFOLIO_DATA.personal.resumeUrl}
             download={PORTFOLIO_DATA.personal.resumeDownloadName}
@@ -111,13 +125,19 @@ export default function Header() {
         {/* Mobile Toggle */}
         <button
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+          id="menu-toggle" aria-expanded={mobileMenuOpen}
           aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          className="md:hidden p-2.5 rounded-xl text-[#0B0D11] bg-white border border-[#E2E0D8] hover:border-[#0B0D11] transition-colors"
+          className="lg:hidden p-2.5 rounded-xl text-[#0B0D11] bg-white border border-[#E2E0D8] hover:border-[#0B0D11] transition-colors"
         >
           {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
         </button>
       </div>
 
+      <noscript>
+        <nav className="lg:hidden flex justify-evenly text-sm py-3">
+          {navLinks.map(item => <Link key={item.href} href={item.href}>{item.name}</Link>)}
+        </nav>
+      </noscript>
       {/* Mobile Drawer */}
       <AnimatePresence>
         {mobileMenuOpen && (
@@ -126,7 +146,7 @@ export default function Header() {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.25 }}
-            className="md:hidden bg-[#F7F6F2] border-b border-[#E2E0D8] shadow-xl overflow-hidden"
+            className="lg:hidden bg-[#F7F6F2] border-b border-[#E2E0D8] shadow-xl max-h-[calc(100dvh-85px)] overflow-y-auto"
           >
             <div className="px-5 py-6 space-y-2">
               {navLinks.map((item, idx) => {
@@ -139,7 +159,7 @@ export default function Header() {
                     transition={{ delay: idx * 0.04 }}
                   >
                     <Link
-                      href={item.href}
+                      href={item.href} aria-current={active ? 'page' : undefined}
                       onClick={() => setMobileMenuOpen(false)}
                       className={`flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold transition-all ${
                         active

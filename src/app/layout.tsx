@@ -4,7 +4,6 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import AIChatBot from '@/components/AIChatBot';
 import ScrollProgressBar from '@/components/ScrollProgressBar';
-import CustomCursor from '@/components/CustomCursor';
 import { PORTFOLIO_DATA } from '@/data/portfolioData';
 
 const SITE_URL = 'https://sayedshahloobp-portfolio.vercel.app';
@@ -104,7 +103,6 @@ export default function RootLayout({
       </head>
       <body className="min-h-screen bg-[#F7F6F2] text-[#0B0D11] font-sans antialiased overflow-x-hidden selection:bg-[#B8F83D] selection:text-[#0B0D11]">
         <ScrollProgressBar />
-        <CustomCursor />
 
         <Header />
 

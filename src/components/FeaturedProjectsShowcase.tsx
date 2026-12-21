@@ -1,6 +1,5 @@
-'use client';
+import Link from 'next/link';
 
-import { motion } from 'framer-motion';
 import { ExternalLink } from 'lucide-react';
 import ProjectVisual from './ProjectVisual';
 import { ProjectItem } from '@/data/portfolioData';
@@ -15,12 +14,8 @@ export default function FeaturedProjectsShowcase({ projects }: FeaturedProjectsS
       {projects.map((project, idx) => {
         const isReversed = idx % 2 === 1;
         return (
-          <motion.article
+          <article
             key={project.id}
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.18 }}
-            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
             className="py-10 sm:py-14 lg:py-16 last:pb-0"
           >
             <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
@@ -60,6 +55,7 @@ export default function FeaturedProjectsShowcase({ projects }: FeaturedProjectsS
                   ))}
                 </div>
 
+                <Link className="inline-flex items-center gap-2 text-sm font-bold text-[#1D4ED8] hover:underline" href={'/projects/' + project.id}>View case study ↗</Link>
                 {project.link && (
                   <div className="pt-2 flex flex-wrap items-center gap-4">
                     <a
@@ -75,7 +71,7 @@ export default function FeaturedProjectsShowcase({ projects }: FeaturedProjectsS
                 )}
               </div>
             </div>
-          </motion.article>
+          </article>
         );
       })}
     </div>

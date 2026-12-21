@@ -18,6 +18,7 @@ export const metadata: Metadata = {
   title: 'About — Sayed Shahloob P | Full-Stack Software Developer & Technical Project Lead',
   description:
     'Background, backend and full-stack experience, leadership timeline, IEEE ICETI4T 2025 research, education, and technical skills of Sayed Shahloob P.',
+  openGraph: { url: '/about', title: 'About — Sayed Shahloob P', images: ['/sayed.png'] },
   alternates: {
     canonical: '/about',
   },
@@ -38,7 +39,7 @@ export default function AboutPage() {
   return (
     <div className="min-h-screen bg-[#F7F6F2]">
       {/* 1. BONE EDITORIAL BIO */}
-      <section className="pt-12 sm:pt-18 pb-16 sm:pb-24">
+      <section className="pt-12 sm:pt-16 pb-16 sm:pb-24">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6">
           <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             <div className="lg:col-span-7 space-y-5">

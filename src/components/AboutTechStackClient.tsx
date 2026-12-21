@@ -214,7 +214,7 @@ export default function AboutTechStackClient({ techSkillGroups }: AboutTechStack
   return (
     <div className="space-y-6">
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
+        initial={false}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.12 }}
         transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
@@ -243,7 +243,7 @@ export default function AboutTechStackClient({ techSkillGroups }: AboutTechStack
             return (
               <button
                 key={tab}
-                type="button"
+                type="button" aria-pressed={active}
                 onClick={() => setActiveTab(tab)}
                 className={`relative shrink-0 px-3.5 py-2 rounded-full text-xs font-mono font-semibold transition-colors ${
                   active
@@ -274,7 +274,7 @@ export default function AboutTechStackClient({ techSkillGroups }: AboutTechStack
               <motion.div
                 key={name}
                 layout
-                initial={{ opacity: 0, scale: 0.94 }}
+                initial={false}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.94 }}
                 transition={{ duration: 0.2 }}

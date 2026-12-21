@@ -1,8 +1,10 @@
 'use client';
 
+import Link from 'next/link';
+
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ExternalLink, CheckCircle2 } from 'lucide-react';
+import { ExternalLink } from 'lucide-react';
 import ProjectVisual from './ProjectVisual';
 import { ProjectItem } from '@/data/portfolioData';
 
@@ -29,7 +31,7 @@ export default function ProjectsClientView({ projects }: ProjectsClientViewProps
             return (
               <button
                 key={cat}
-                onClick={() => setSelectedCategory(cat)}
+                aria-pressed={active} onClick={() => setSelectedCategory(cat)}
                 className={`relative shrink-0 px-5 py-2.5 rounded-full text-xs sm:text-sm font-mono font-semibold transition-colors ${
                   active
                     ? 'text-[#F7F6F2]'
@@ -53,7 +55,7 @@ export default function ProjectsClientView({ projects }: ProjectsClientViewProps
         <AnimatePresence mode="wait">
           <motion.div
             key={selectedCategory}
-            initial={{ opacity: 0 }}
+            initial={false}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
@@ -64,7 +66,7 @@ export default function ProjectsClientView({ projects }: ProjectsClientViewProps
               return (
                 <motion.article
                   key={project.id}
-                  initial={{ opacity: 0, y: 28 }}
+                  initial={false}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.18 }}
                   transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
@@ -108,35 +110,6 @@ export default function ProjectsClientView({ projects }: ProjectsClientViewProps
                         {project.summary}
                       </p>
 
-                      {/* Business Problem, Solution & Contribution */}
-                      <div className="space-y-2 pt-1 text-xs text-[#4B5563] leading-relaxed border-t border-[#E2E0D8]">
-                        <p className="pt-2.5">
-                          <span className="font-mono font-bold text-[#0B0D11] uppercase">Problem: </span>
-                          {project.problem}
-                        </p>
-                        <p>
-                          <span className="font-mono font-bold text-[#0B0D11] uppercase">Solution: </span>
-                          {project.architecture}
-                        </p>
-                        <p>
-                          <span className="font-mono font-bold text-[#1D4ED8] uppercase">Contribution: </span>
-                          {project.role}
-                        </p>
-                      </div>
-
-                      {/* Major Functionalities */}
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pt-1">
-                        {project.modules.map((mod) => (
-                          <div
-                            key={mod}
-                            className="flex items-center gap-2 text-xs text-[#0B0D11]"
-                          >
-                            <CheckCircle2 size={13} className="text-[#1D4ED8] shrink-0" />
-                            <span className="truncate">{mod}</span>
-                          </div>
-                        ))}
-                      </div>
-
                       {/* Technology Stack */}
                       <div className="flex flex-wrap gap-x-3.5 gap-y-1.5 font-mono text-xs text-[#4B5563] pt-1">
                         {project.technologies.map((tech) => (
@@ -148,6 +121,7 @@ export default function ProjectsClientView({ projects }: ProjectsClientViewProps
                       </div>
 
                       {/* Live Link */}
+                      <Link className="inline-flex items-center gap-2 text-sm font-bold text-[#1D4ED8] hover:underline" href={'/projects/' + project.id}>View case study ↗</Link>
                       {project.link && (
                         <div className="pt-2 flex flex-wrap items-center gap-3">
                           <a

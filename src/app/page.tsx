@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 export default function HomePage() {
   const { personal, credibilityStats, strengths, projects, workflowSteps } =
     PORTFOLIO_DATA;
-  const featuredProjects = projects.slice(0, 3);
+  const featuredProjects = projects.filter(project => project.isFeatured);
 
   return (
     <div className="min-h-screen">
@@ -55,6 +55,31 @@ export default function HomePage() {
       {/* 3. BONE SECTION: STAGGERED STRENGTHS & INTERACTIVE FEATURED PROJECTS */}
       <section className="py-14 sm:py-24 bg-[#F7F6F2]">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 space-y-16 sm:space-y-20">
+          {/* Featured Projects Split Showcase */}
+          <div className="space-y-10">
+            <ScrollReveal animation="fade-up">
+              <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+                <div className="space-y-2">
+                  <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#1D4ED8] font-bold">
+                    Portfolio
+                  </span>
+                  <h2 className="text-3xl sm:text-4xl lg:text-5xl font-heading font-black text-[#0B0D11] tracking-tight">
+                    Featured projects
+                  </h2>
+                </div>
+
+                <Link
+                  href="/projects"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm btn-outline-ink self-start md:self-auto"
+                >
+                  <span>View All {projects.length} Projects</span>
+                  <ArrowUpRight size={15} />
+                </Link>
+              </div>
+            </ScrollReveal>
+
+            <FeaturedProjectsShowcase projects={featuredProjects} />
+          </div>
           {/* Strengths */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
             {strengths.map((item, idx) => (
@@ -77,31 +102,6 @@ export default function HomePage() {
             ))}
           </div>
 
-          {/* Featured Projects Split Showcase */}
-          <div className="space-y-10">
-            <ScrollReveal animation="fade-up">
-              <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-                <div className="space-y-2">
-                  <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#1D4ED8] font-bold">
-                    Selected Work
-                  </span>
-                  <h2 className="text-3xl sm:text-4xl lg:text-5xl font-heading font-black text-[#0B0D11] tracking-tight">
-                    Flagship Engineering
-                  </h2>
-                </div>
-
-                <Link
-                  href="/projects"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm btn-outline-ink self-start md:self-auto"
-                >
-                  <span>View All {projects.length} Projects</span>
-                  <ArrowUpRight size={15} />
-                </Link>
-              </div>
-            </ScrollReveal>
-
-            <FeaturedProjectsShowcase projects={featuredProjects} />
-          </div>
         </div>
       </section>
 

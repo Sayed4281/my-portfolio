@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   title: 'Projects — Sayed Shahloob P | Enterprise ERP, HMS, HRMS & Financial Systems',
   description:
     'Enterprise ERP platforms, hospitality accounting systems, financial management PWAs, HRMS, and real-time web applications engineered by Sayed Shahloob P.',
+  openGraph: { url: '/projects', title: 'Projects — Sayed Shahloob P', images: ['/sayed.png'] },
   alternates: {
     canonical: '/projects',
   },
@@ -17,7 +18,7 @@ export default function ProjectsPage() {
 
   return (
     <div className="min-h-screen bg-[#F7F6F2]">
-      <section className="pt-12 sm:pt-18 pb-12 sm:pb-16">
+      <section className="pt-12 sm:pt-16 pb-12 sm:pb-16">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6">
           <div className="max-w-3xl space-y-5">
             <ScrollReveal animation="fade-down">

@@ -6,7 +6,7 @@ import React, { useRef } from 'react';
 interface MagneticButtonProps {
   children: React.ReactNode;
   className?: string;
-  onClick?: (e?: any) => void;
+  onClick?: () => void;
   href?: string;
   target?: string;
   rel?: string;
@@ -20,7 +20,7 @@ export const MagneticButton: React.FC<MagneticButtonProps> = ({
   href,
   target,
   rel,
-  strength = 35,
+  strength = 10,
 }) => {
   const ref = useRef<HTMLDivElement>(null);
   const x = useMotionValue(0);
@@ -31,7 +31,7 @@ export const MagneticButton: React.FC<MagneticButtonProps> = ({
   const springY = useSpring(y, springConfig);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!ref.current) return;
+    if (!ref.current || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const { left, top, width, height } = ref.current.getBoundingClientRect();
     const centerX = left + width / 2;
     const centerY = top + height / 2;

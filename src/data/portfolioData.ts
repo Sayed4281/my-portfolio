@@ -242,7 +242,7 @@ export const PORTFOLIO_DATA = {
       tag: 'Full Stack',
       status: 'Production Enterprise Product',
       summary:
-        'Modular enterprise platform with backend REST APIs and relational database layer for staff management, HRMS, automated multi-tier payroll, attendance and shift tracking, CRM pipelines, accounting ledgers, and multi-tenant RBAC governance.',
+        'One workspace for staff records, attendance, payroll and customer accounts. I led technical planning and built the APIs and database behind these workflows.',
       problem:
         'Organizations struggle with disconnected tools for employee tracking, multi-tier payroll calculation, shift scheduling, CRM pipelines, and financial ledgers.',
       role:
@@ -278,7 +278,7 @@ export const PORTFOLIO_DATA = {
       tag: 'PWA / Fintech',
       status: 'Production Financial PWA',
       summary:
-        'Single-admin Company Finance Management PWA built for tracking company income, expenses, Bank & Cash balances, inter-account transfers, live Recharts analytics, immutable transactions, and monthly Excel/PDF reports in INR (₹) with integer-paise precision.',
+        'A finance app that reconciles bank and cash balances, tracks transfers and exports monthly reports. Amounts are stored in paise to keep calculations precise.',
       problem:
         'Growing companies need a fast, offline-capable financial ledger with strict atomic balances, zero floating-point rounding errors, and audit-safe immutable transaction history.',
       role:
@@ -314,7 +314,7 @@ export const PORTFOLIO_DATA = {
       tag: 'Next.js 16 / Supabase',
       status: 'Production Enterprise HMS',
       summary:
-        'Full-stack Hotel Management System engineered for end-to-end hospitality operations, atomic overlap-safe room bookings, visual room timelines, unified multi-account ledgers, vendor payables, payroll incentives, and 5-tier RBAC anti-fraud governance.',
+        'A hotel operations dashboard that connects reservations with accounting. Database checks prevent two bookings from claiming the same room for overlapping dates.',
       problem:
         'Hospitality teams face double-booked rooms, disconnected cash and bank accounting, unverified vendor credit purchases, and unauthorized booking modifications.',
       role:

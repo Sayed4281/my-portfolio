@@ -1,73 +1,63 @@
 import { NextResponse } from 'next/server';
 import nodemailer from 'nodemailer';
 
+const attempts = new Map<string, number[]>();
+const windowMs = 60_000;
+
+function limited(key: string) {
+  const cutoff = Date.now() - windowMs;
+  attempts.forEach((times, id) => {
+    if (times[times.length - 1] <= cutoff) attempts.delete(id);
+  });
+  const recent = (attempts.get(key) || []).filter(t => t > cutoff);
+  if (recent.length >= 5 || attempts.size >= 5000) return true;
+  attempts.set(key, [...recent, Date.now()]);
+  return false;
+}
+
+function error(message: string, status: number) {
+  return NextResponse.json({ error: message }, { status });
+}
+
 export async function POST(req: Request) {
+  const unavailable = 'Message delivery is unavailable. Please use the direct email link.';
+  if (Number(req.headers.get('content-length')) > 32000) return error('Message too long.', 413);
+  let data;
   try {
-    const { name, email, phone, subject, message } = await req.json();
+    data = req.headers.get('content-type')?.startsWith('application/x-www-form-urlencoded')
+      ? Object.fromEntries(await req.formData())
+      : await req.json();
+  } catch {
+    return error('Invalid form data.', 400);
+  }
+  const field = (key: string) => typeof data?.[key] === 'string' ? data[key].trim() as string : '';
+  const name = field('name');
+  const email = field('email');
+  const subject = field('subject');
+  const message = field('message');
+  if (!name || !subject || !message || name.length > 100 || subject.length > 160 ||
+      email.length > 254 || message.length > 4000 || /[\r\n]/.test(name + subject) ||
+      !/^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]+$/.test(email)) {
+    return error('Please check your name, email, subject and message.', 400);
+  }
 
-    if (!name || !email || !phone || !message) {
-      return NextResponse.json(
-        { error: 'Name, email, phone, and message are required fields.' },
-        { status: 400 }
-      );
-    }
-
-
-    // Configure Nodemailer transporter with Gmail SMTP credentials
-    const transporter = nodemailer.createTransport({
-      service: 'gmail',
-      auth: {
-        user: process.env.EMAIL_USER || 'sayedshahloobpofficial@gmail.com',
-        pass: process.env.EMAIL_PASS, // Set your Gmail App Password in .env.local
-      },
-    });
-
-    const mailOptions = {
-      from: `"${name}" <${email}>`,
-      to: process.env.EMAIL_TO || 'sayedshahloobpofficial@gmail.com',
+  // Per-instance throttling. Only trust the proxy identifier on Vercel.
+  const ip = process.env.VERCEL ? req.headers.get('x-vercel-forwarded-for') : null;
+  if (limited(ip || 'local')) return error('Please wait a minute before trying again.', 429);
+  const user = process.env.EMAIL_USER || 'sayedshahloobpofficial@gmail.com';
+  const pass = process.env.EMAIL_PASS;
+  if (!pass) return error(unavailable, 503);
+  try {
+    const transport = nodemailer.createTransport({ service: 'gmail', auth: { user, pass } });
+    await transport.sendMail({
+      from: user,
+      to: process.env.EMAIL_TO || user,
       replyTo: email,
-      subject: `[Portfolio Contact - ${subject || 'General'}] from ${name}`,
-      text: `Name: ${name}\nEmail: ${email}\nPhone: ${phone || 'Not provided'}\nSubject: ${subject || 'N/A'}\n\nMessage:\n${message}`,
-      html: `
-        <div style="font-family: Arial, sans-serif; padding: 20px; color: #1e293b; max-width: 600px; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
-          <h2 style="color: #2563eb; border-bottom: 2px solid #2563eb; padding-bottom: 10px; margin-top: 0;">New Portfolio Message</h2>
-          <p style="margin: 6px 0;"><strong>Sender Name:</strong> ${name}</p>
-          <p style="margin: 6px 0;"><strong>Sender Email:</strong> <a href="mailto:${email}" style="color: #0284c7;">${email}</a></p>
-          <p style="margin: 6px 0;"><strong>Phone Number:</strong> ${phone ? `<a href="tel:${phone}" style="color: #0284c7;">${phone}</a>` : 'Not provided'}</p>
-          <p style="margin: 6px 0;"><strong>Inquiry Subject:</strong> ${subject || 'General Inquiry'}</p>
-          
-          <div style="margin-top: 20px; padding: 16px; bg: #f8fafc; border-left: 4px solid #2563eb; border-radius: 6px; background-color: #f8fafc;">
-            <h4 style="margin: 0 0 8px 0; color: #475569; font-size: 13px; text-transform: uppercase;">Message Content:</h4>
-            <p style="white-space: pre-wrap; margin: 0; color: #334155; line-height: 1.6;">${message}</p>
-          </div>
-
-          <hr style="margin: 24px 0 12px 0; border: none; border-top: 1px solid #e2e8f0;" />
-          <p style="font-size: 11px; color: #94a3b8; margin: 0;">Sent directly from your Next.js Portfolio Contact Form.</p>
-        </div>
-      `,
-    };
-
-
-    if (!process.env.EMAIL_PASS) {
-      return NextResponse.json(
-        { 
-          error: 'Nodemailer configuration error: EMAIL_PASS is missing in .env.local. Please add your Gmail App Password to .env.local to enable email sending.' 
-        },
-        { status: 500 }
-      );
-    }
-
-    await transporter.sendMail(mailOptions);
-
-    return NextResponse.json(
-      { success: true, message: 'Message sent successfully via Nodemailer!' },
-      { status: 200 }
-    );
-  } catch (error: any) {
-    console.error('Nodemailer Transporter Error:', error);
-    return NextResponse.json(
-      { error: error.message || 'Failed to send message via Nodemailer. Please verify your SMTP / App Password settings.' },
-      { status: 500 }
-    );
+      subject: '[Portfolio] ' + subject,
+      text: ['Name: ' + name, 'Email: ' + email, '', message].join('\n'),
+    });
+    return NextResponse.json({ success: true });
+  } catch {
+    return error(unavailable, 502);
   }
 }
