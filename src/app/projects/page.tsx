@@ -6,7 +6,7 @@ import { PORTFOLIO_DATA } from '@/data/portfolioData';
 export const metadata: Metadata = {
   title: 'Projects — Sayed Shahloob P | Enterprise ERP, HMS, HRMS & Financial Systems',
   description:
-    'Enterprise ERP platforms, hospitality accounting systems, financial management PWAs, HRMS, and real-time web applications engineered by Sayed Shahloob P.',
+    'Enterprise ERP platforms, hospitality accounting systems, financial management PWAs, HRMS, and a multimedia portfolio engineered by Sayed Shahloob P.',
   openGraph: { url: '/projects', title: 'Projects — Sayed Shahloob P', images: ['/sayed.png'] },
   alternates: {
     canonical: '/projects',
@@ -35,7 +35,7 @@ export default function ProjectsPage() {
 
             <ScrollReveal animation="fade-up" delay={0.12}>
               <p className="text-[#4B5563] text-sm sm:text-base lg:text-lg leading-relaxed max-w-2xl">
-                Production ERP, hospitality accounting, financial tracking, workforce HRMS, and real-time operational software—built with strict backend integrity and clean frontend architecture.
+                Explore projects spanning enterprise software, hotel operations, finance, payroll and multimedia.
               </p>
             </ScrollReveal>
           </div>

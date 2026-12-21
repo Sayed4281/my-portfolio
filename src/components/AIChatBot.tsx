@@ -27,7 +27,7 @@ const AIChatBot = () => {
     experience:
       'Sayed is Jr. Software Engineer (Technical Project Leadership) at Hirush Global LLP (Nov 2025 – Present), Part-time Software Developer at Pro26 LLP (May 2025 – Present), and previously SEO Analyst at Hirush Global LLP and Application Manager at EduTalim International. See /about#experience.',
     projects:
-      'Key projects include Hirush ERP, Hirush Global Company Finance Tracker (PWA), Brookvalley HMS, HRMS & Payroll Attendance PWA, Video Editor Showcase, and Restaurant POS & KDS. Explore them on /projects.',
+      'Key projects include Hirush ERP, Hirush Global Company Finance Tracker (PWA), Brookvalley HMS, HRMS & Payroll Attendance PWA, and Video Editor Showcase. Explore them on /projects.',
     contact:
       'Reach Sayed at sayedshahloobpofficial@gmail.com, +91 9567220971 (Call/WhatsApp), or via the /contact page.',
     education:

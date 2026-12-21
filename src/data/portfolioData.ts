@@ -87,7 +87,7 @@ export const PORTFOLIO_DATA = {
   },
 
   credibilityStats: [
-    { value: '6', label: 'Production Projects' },
+    { value: '5', label: 'Production Projects' },
     { value: '4', label: 'Industry Roles' },
     { value: '8.08', label: 'B.Tech CSE CGPA' },
     { value: 'IEEE', label: 'ICETI4T 2025 Paper' },
@@ -396,40 +396,6 @@ export const PORTFOLIO_DATA = {
       ],
       isFeatured: false,
       link: 'https://muhammed-dilshad-p.vercel.app/',
-    },
-    {
-      id: 'restaurant-pos',
-      title: 'Restaurant Kitchen & Order Management System',
-      category: 'Enterprise Systems',
-      badgeCategory: 'POS & KDS',
-      tag: 'Real-time System',
-      status: 'Completed Solution',
-      summary:
-        'Real-time order management application streamlining kitchen display tickets, live table status mapping, split billing, and inventory synchronization.',
-      problem:
-        'Kitchen staff and waitstaff communication delays caused inaccurate order tracking during rush hours.',
-      role:
-        'Full-Stack & WebSocket Developer — Implemented Kitchen Display System (KDS) live sync, Redux Toolkit state, and interactive table layout maps.',
-      architecture:
-        'Event-driven WebSocket architecture broadcasting table state updates instantaneously across POS and kitchen displays backed by PostgreSQL.',
-      image: '/restaurant-pos-kds.jpg',
-      technologies: [
-        'React',
-        'TypeScript',
-        'PostgreSQL',
-        'Redux Toolkit',
-        'WebSockets',
-        'Tailwind CSS',
-      ],
-      modules: [
-        'Live Table Color Map',
-        'KDS Kitchen Display Tickets',
-        'Split Bill Calculations',
-        'Inventory Depletion Alerts',
-        'WebSocket Instant Broadcasts',
-        'POS Cashier Synchronization',
-      ],
-      isFeatured: false,
     },
   ] as ProjectItem[],
 
