@@ -17,15 +17,17 @@ export const metadata: Metadata = {
 export default function HomePage() {
   const {personal, projects, credibilityStats, workflowSteps} = PORTFOLIO_DATA;
   return <>
-    <HomeHeroClient personal={personal}/>
-    <div className="bg-[#0B0D11] text-white">
-      <div className="shell grid grid-cols-2 md:grid-cols-4 gap-y-6 py-8 md:py-10">
-        {credibilityStats.map(({value,label},i) => <div key={label} className="border-l border-white/25 pl-4 sm:pl-7">
-          <div className="font-heading text-3xl sm:text-4xl font-bold text-[#B8F83D]">
-            {i < 2 ? <AnimatedCounter value={i === 0 ? String(projects.length) : value}/> : value}
-          </div>
-          <p className="text-xs sm:text-sm text-stone-300 mt-1">{label}</p>
-        </div>)}
+    <div className="home-intro">
+      <HomeHeroClient personal={personal}/>
+      <div className="bg-[#0B0D11] text-white">
+        <div className="hero-stats shell grid grid-cols-2 md:grid-cols-4 gap-y-6 py-8 md:py-10">
+          {credibilityStats.map(({value,label},i) => <div key={label} className="border-l border-white/25 pl-4 sm:pl-7">
+            <div className="font-heading text-3xl sm:text-4xl font-bold text-[#B8F83D]">
+              {i < 2 ? <AnimatedCounter value={i === 0 ? String(projects.length) : value}/> : value}
+            </div>
+            <p className="text-xs sm:text-sm text-stone-300 mt-1">{label}</p>
+          </div>)}
+        </div>
       </div>
     </div>
     <section className="shell space-block">

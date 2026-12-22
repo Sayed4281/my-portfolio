@@ -67,7 +67,7 @@ export default function Header() {
     >
       <div
         className={`max-w-[1280px] mx-auto px-4 sm:px-6 flex items-center justify-between transition-all duration-300 ${
-          isScrolled ? 'h-[66px] sm:h-[66px]' : 'h-[76px] sm:h-[84px]'
+          isScrolled ? 'h-[66px] sm:h-[66px]' : 'h-[76px] sm:h-[var(--header-height)]'
         }`}
       >
         <BrandLogo />

@@ -2,12 +2,12 @@
 
 [Live portfolio](https://sayedshahloobp-portfolio.vercel.app/)
 
-A Next.js App Router site with TypeScript, Tailwind CSS and Framer Motion. The homepage features selected projects. Visitors can filter the full portfolio and open a static case study for each project.
+A Next.js App Router site with TypeScript, Tailwind CSS and Framer Motion. The homepage features selected projects. Visitors can filter the project cards by category.
 
 ## Updating content
 
 - Edit `src/data/portfolioData.ts` for projects, experience and contact links. Set `isFeatured` to include a project on the homepage.
-- Keep each project ID unique and stable. It forms the URL at `/projects/[id]`.
+- Keep each project ID unique and stable. It controls the color theme of the project card.
 - Store screenshots and the downloadable CV in `public/`.
 - The quick-answer assistant uses local responses in `src/components/AIChatBot.tsx`.
 

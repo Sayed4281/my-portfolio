@@ -1,7 +1,3 @@
-'use client';
-
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import {
   Wrench,
   Search,
@@ -203,94 +199,21 @@ function TechBrandIcon({ name }: { name: string }) {
 }
 
 export default function AboutTechStackClient({ techSkillGroups }: AboutTechStackClientProps) {
-  const tabs = ['All', ...techSkillGroups.map((g) => g.category)];
-  const [activeTab, setActiveTab] = useState('Frontend');
-
-  const visibleItems =
-    activeTab === 'All'
-      ? Array.from(new Set(techSkillGroups.flatMap((g) => g.items)))
-      : techSkillGroups.find((g) => g.category === activeTab)?.items || [];
+  const tools = Array.from(new Set(techSkillGroups.flatMap(group => group.items)));
 
   return (
-    <div className="space-y-6">
-      <motion.div
-        initial={false}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.12 }}
-        transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-        className="bg-white rounded-3xl p-4 sm:p-8 flex flex-col gap-6"
-      >
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E2E0D8] pb-4">
-          <div className="flex items-center gap-3.5">
-            <div className="w-10 h-10 rounded-xl bg-[#0B0D11] text-[#B8F83D] flex items-center justify-center shrink-0">
-              <Wrench size={18} />
-            </div>
-            <div>
-              <h2 className="font-heading font-extrabold text-lg sm:text-xl text-[#0B0D11]">
-                Tools &amp; Technologies
-              </h2>
-              <p className="text-xs text-[#6B7280]">
-                Choose a category to explore my stack.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* Category Filter Tabs */}
-        <div className="flex items-center gap-2 flex-wrap">
-          {tabs.map((tab) => {
-            const active = activeTab === tab;
-            return (
-              <button
-                key={tab}
-                type="button" aria-pressed={active}
-                onClick={() => setActiveTab(tab)}
-                className={`relative shrink-0 px-3.5 py-2 rounded-full text-xs font-mono font-semibold transition-colors ${
-                  active
-                    ? 'text-[#F7F6F2]'
-                    : 'text-[#4B5563] hover:text-[#0B0D11] bg-[#F7F6F2] border border-[#E2E0D8]'
-                }`}
-              >
-                {active && (
-                  <motion.div
-                    layoutId="skillsTabPill"
-                    className="absolute inset-0 bg-[#0B0D11] rounded-full"
-                    transition={{ type: 'spring', stiffness: 360, damping: 28 }}
-                  />
-                )}
-                <span className="relative z-10">{tab}</span>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Brand Icon Tile Grid */}
-        <motion.div
-          layout
-          className="grid grid-cols-2 min-[380px]:grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-3"
-        >
-          <AnimatePresence mode="popLayout">
-            {visibleItems.map((name) => (
-              <motion.div
-                key={name}
-                layout
-                initial={false}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.94 }}
-                transition={{ duration: 0.2 }}
-                className="rounded-xl bg-[#F7F6F2] border border-[#E2E0D8] hover:border-[#16A34A] hover:bg-white p-2.5 [overflow-wrap:anywhere] flex flex-col items-center justify-center text-center gap-2 transition-colors group"
-              >
-                <div className="w-8 h-8 flex items-center justify-center group-hover:scale-110 transition-transform">
-                  <TechBrandIcon name={name} />
-                </div>
-                <span className="text-[11px] font-semibold text-[#0B0D11] leading-tight">
-                  {name}
-                </span>
-              </motion.div>
-            ))}
-          </AnimatePresence>
-        </motion.div>
-      </motion.div>
+    <div className="bg-white rounded-3xl p-4 sm:p-8">
+      <h2 className="font-heading font-bold text-2xl sm:text-3xl mb-6">Tools &amp; Technologies</h2>
+      <ul className="grid grid-cols-2 min-[380px]:grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 xl:grid-cols-9 gap-2">
+        {tools.map(name => (
+          <li key={name} className="rounded-xl bg-[#F7F6F2] px-1 py-3 flex flex-col items-center justify-center gap-2 text-center text-[11px] sm:text-xs font-semibold [overflow-wrap:anywhere]">
+            <span aria-hidden="true" className="w-8 h-8 flex items-center justify-center">
+              <TechBrandIcon name={name}/>
+            </span>
+            {name}
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

@@ -159,7 +159,7 @@ const AIChatBot = () => {
             </div>
 
             <div className="px-3 py-2 bg-white border-t border-[#E2E0D8] flex flex-wrap gap-2 max-h-28 overflow-y-auto">
-              <Link href="/projects/hirush-erp" onClick={() => setIsOpen(false)} className="shrink-0 text-xs font-semibold text-blue-700 self-center">Hirush ERP ↗</Link>
+              <Link href="/projects" onClick={() => setIsOpen(false)} className="shrink-0 text-xs font-semibold text-blue-700 self-center">Projects ↗</Link>
                 <a href={PORTFOLIO_DATA.personal.resumeUrl} download className="shrink-0 text-xs font-semibold text-blue-700 self-center">Download CV ↓</a>
                 <Link href="/contact" onClick={() => setIsOpen(false)} className="shrink-0 text-xs font-semibold text-blue-700 self-center">Contact ↗</Link>
                 <a className="text-xs font-semibold text-blue-700 self-center" href={PORTFOLIO_DATA.personal.socials.whatsapp}>WhatsApp ↗</a>
