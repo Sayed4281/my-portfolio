@@ -20,7 +20,7 @@ export default function ProjectsClientView({ projects }: { projects: ProjectItem
         ))}
         <span role="status" className="sr-only">{list.length} projects shown</span>
       </div>
-      <div key={category} className="page-enter"><FeaturedProjectsShowcase projects={list}/></div>
+      <FeaturedProjectsShowcase projects={list}/>
     </section>
   );
 }

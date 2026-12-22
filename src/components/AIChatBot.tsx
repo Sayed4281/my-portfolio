@@ -23,11 +23,12 @@ const AIChatBot = () => {
     document.addEventListener('keydown', close);
     return () => document.removeEventListener('keydown', close);
   }, [isOpen]);
+  const [pending, setPending] = useState(0);
   const [input, setInput] = useState('');
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (isOpen) messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    if (isOpen) messagesEndRef.current?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'nearest' });
   }, [messages, isOpen]);
 
   const quickResponses: Record<string, string> = {
@@ -66,7 +67,9 @@ const AIChatBot = () => {
       response = quickResponses.cv;
     }
 
+    setPending(n => n + 1);
     setTimeout(() => {
+      setPending(n => n - 1);
       setMessages((prev) => [...prev, { type: 'bot', text: response }]);
     }, 260);
     setInput('');
@@ -119,7 +122,7 @@ const AIChatBot = () => {
             id="quick-answers" initial={{ opacity: 0, y: 18, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 18, scale: 0.96 }}
-            transition={{ duration: 0.2 }}
+            transition={{ type: 'spring', stiffness: 410, damping: 34 }}
             className="fixed bottom-24 right-4 sm:right-8 z-50 w-[calc(100vw-2rem)] sm:w-[375px] rounded-2xl bg-white border border-[#E2E0D8] shadow-[0_24px_60px_rgba(11,13,17,0.18)] overflow-hidden flex flex-col max-h-[min(500px,calc(100dvh-7rem))]"
           >
             <div className="px-4 py-3.5 bg-[#0B0D11] text-[#F7F6F2] flex items-center justify-between">
@@ -143,7 +146,7 @@ const AIChatBot = () => {
 
             <div className="flex-1 overflow-y-auto p-4 space-y-3 min-h-0 bg-[#F7F6F2]">
               {messages.map((msg, idx) => (
-                <div key={idx} className={`flex ${msg.type === 'user' ? 'justify-end' : 'justify-start'}`}>
+                <div key={idx} className={`chat-message flex ${msg.type === 'user' ? 'justify-end' : 'justify-start'}`}>
                   <div
                     className={`max-w-[85%] px-3.5 py-2.5 rounded-2xl text-xs sm:text-[13px] leading-relaxed ${
                       msg.type === 'user'
@@ -155,6 +158,9 @@ const AIChatBot = () => {
                   </div>
                 </div>
               ))}
+              {pending > 0 && <div className="typing" role="status">
+                <span className="sr-only">Preparing reply</span><i/><i/><i/>
+              </div>}
               <div ref={messagesEndRef} />
             </div>
 

@@ -1,0 +1,86 @@
+@media (prefers-reduced-motion: no-preference) {
+  :root { --settle: cubic-bezier(.18,.78,.22,1) }
+  @keyframes arrive {
+    from { opacity:.12; translate:var(--from-x,0) var(--from-y,14px) }
+  }
+  @keyframes uncover {
+    from { clip-path:inset(0 0 40% 0); opacity:.25; translate:0 12px }
+    to { clip-path:inset(-8%); opacity:1; translate:0 }
+  }
+  @keyframes draw { from { transform:scaleY(0) } }
+  @keyframes typing { 50% { translate:0 -3px; opacity:.45 } }
+
+  body > header { --from-y:-12px; animation:arrive .36s var(--settle) backwards }
+  .page-enter { animation:enter .34s var(--settle) backwards }
+  .hero-name span { animation-name:uncover }
+  .hero > div:first-child > p, .hero-actions, .hero-socials,
+  .page-enter > section:first-child:has(h1.display) > div {
+    animation:arrive .48s var(--settle) .13s backwards
+  }
+  .hero > div:first-child > p + p { animation-delay:.18s }
+  .hero-actions { animation-delay:.23s }
+  .hero-socials { animation-delay:.28s }
+  .hero-stats.arrived > div {
+    position:relative; border-color:transparent;
+    animation:arrive .45s var(--settle) var(--delay,0s) backwards
+  }
+  .hero-stats.arrived > div::before {
+    content:""; position:absolute; inset:0 auto 0 -1px; width:1px;
+    background:#ffffff40; transform-origin:bottom;
+    animation:draw .52s var(--settle) var(--delay,0s) backwards
+  }
+  .arrived:not(.hero-stats,.work-item),
+  .work-item.arrived > div + div, .work-item.arrived .work-tag {
+    animation:arrive .45s var(--settle) var(--delay,0s) backwards
+  }
+  .arrived:focus-within { animation-duration:0s !important; animation-delay:0s !important }
+  .work-item.arrived .work-image { animation:uncover .58s var(--settle) backwards }
+  .work-tag { display:inline-block; white-space:pre }
+  :is(.process,.hero-stats) > :nth-child(2), .work-tag:nth-child(2) { --delay:55ms }
+  :is(.process,.hero-stats) > :nth-child(3), .work-tag:nth-child(3) { --delay:110ms }
+  :is(.process,.hero-stats) > :nth-child(4), .work-tag:nth-child(4) { --delay:165ms }
+  .process > :nth-child(5) { --delay:220ms }
+
+  .career-node { transition:box-shadow .4s, background-color .4s }
+  .career-entry.arrived .career-node { background:#b8f83d; box-shadow:0 0 0 5px #b8f83d20 }
+  .fold { interpolate-size:allow-keywords }
+  .fold::details-content {
+    height:0; overflow:clip; opacity:0;
+    transition:height .32s var(--settle), opacity .24s, content-visibility .32s allow-discrete
+  }
+  .fold[open]::details-content { height:auto; opacity:1 }
+  #technologies li:nth-child(4n+2) { --delay:35ms }
+  #technologies li:nth-child(4n+3) { --delay:70ms }
+  #technologies li:nth-child(4n) { --delay:105ms }
+  #technologies li svg, .action svg { transition:transform .24s var(--settle) }
+  #technologies li:hover svg { transform:translateY(-2px) scale(1.13) }
+  .action:hover svg { transform:translateY(-2px) }
+
+  @media (min-width:1024px) {
+    .contact-panel { --from-x:-18px; --from-y:0px }
+    .contact-panel + .contact-panel { --from-x:18px; --delay:70ms }
+  }
+  form :is(input,textarea) { transition:border-color .2s, box-shadow .2s }
+  .copy-feedback, .chat-message { --from-y:5px; animation:arrive .22s ease-out backwards }
+  .copy-feedback { display:inline-block }
+  .typing i { animation:typing .52s ease-in-out infinite }
+  .typing i:nth-of-type(2) { animation-delay:60ms }
+  .typing i:nth-of-type(3) { animation-delay:120ms }
+
+  @media (hover:hover) and (pointer:fine) {
+    .portrait, .work-image {
+      transform:perspective(1100px) rotateX(calc(var(--my,0) * -4deg)) rotateY(calc(var(--mx,0) * 4deg));
+      transition:transform .24s ease-out
+    }
+    .portrait::after { translate:calc(var(--mx,0) * 12px) calc(var(--my,0) * 12px); transition:translate .3s }
+    .work-image::after {
+      content:""; position:absolute; inset:0; pointer-events:none; opacity:0; transition:opacity .25s;
+      background:radial-gradient(circle at calc(50% + var(--mx,0) * 100%) calc(50% + var(--my,0) * 100%),#ffffff30,transparent 45%)
+    }
+    .work-image:hover::after { opacity:1 }
+  }
+}
+.typing i { display:inline-block; width:5px; height:5px; margin:2px; background:#57534e; border-radius:50% }
+@media (prefers-reduced-motion:reduce) {
+  .work-item:hover img, .social:hover { transform:none }
+}

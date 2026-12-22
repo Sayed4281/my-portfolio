@@ -88,11 +88,7 @@ export default function ContactClientView() {
         <div className="grid lg:grid-cols-12 gap-8 items-start">
           {/* Left: Deep Ink Direct Channels Card */}
           <motion.div
-            initial={false}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-5 order-last lg:order-first"
+            className="contact-panel lg:col-span-5 order-last lg:order-first"
           >
             <div className="rounded-[1.75rem] bg-[#0B0D11] text-[#F7F6F2] p-7 sm:p-8 space-y-6">
               <div>
@@ -149,7 +145,7 @@ export default function ContactClientView() {
                   } catch {
                     setCopyLabel('Select the email above to copy');
                   }
-                }}>{copyLabel}</button>
+                }}><span aria-live="polite"><span key={copyLabel} className="copy-feedback">{copyLabel}</span></span></button>
                 <a className="action border border-white/30" href={personal.socials.whatsapp}>WhatsApp ↗</a>
               </div>
               <div className="pt-4 border-t border-white/10 flex flex-wrap gap-3 items-center justify-between">
@@ -186,11 +182,7 @@ export default function ContactClientView() {
 
           {/* Right: Studio White Architectural Form */}
           <motion.div
-            initial={false}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.5, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-7 min-w-0"
+            className="contact-panel lg:col-span-7 min-w-0"
           >
             <div className="rounded-[1.75rem] bg-white border border-[#E2E0D8] p-5 sm:p-9 shadow-sm">
               <div className="mb-6">

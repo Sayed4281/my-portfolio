@@ -31,15 +31,11 @@ export default function AboutTimelineClient({ workExperience }: AboutTimelineCli
       {workExperience.map((job, idx) => (
         <motion.div
           key={`${job.company}-${job.role}`}
-          initial={false}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.45, delay: idx * 0.06, ease: [0.16, 1, 0.3, 1] }}
-          className="relative rounded-2xl bg-[#14171F] border border-white/10 p-6 sm:p-7 hover:border-[#B8F83D]/45 transition-colors"
+          className="career-entry relative rounded-2xl bg-[#14171F] border border-white/10 p-6 sm:p-7 hover:border-[#B8F83D]/45 transition-colors"
         >
           {/* Timeline Node Dot */}
           <span
-            className={`absolute -left-[29px] sm:-left-[41px] top-7 w-3 h-3 rounded-full border-2 border-[#0B0D11] ${
+            className={`career-node absolute -left-[29px] sm:-left-[41px] top-7 w-3 h-3 rounded-full border-2 border-[#0B0D11] ${
               job.isCurrent ? 'bg-[#B8F83D]' : 'bg-white/40'
             }`}
           />

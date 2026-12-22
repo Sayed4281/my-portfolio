@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import './portfolio.css';
+import './motion.css';
+import PortfolioMotion from '@/components/PortfolioMotion';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import AIChatBot from '@/components/AIChatBot';
@@ -103,14 +105,16 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-screen bg-[#F7F6F2] text-[#0B0D11] font-sans antialiased overflow-x-hidden selection:bg-[#B8F83D] selection:text-[#0B0D11]">
-        <ScrollProgressBar />
+        <PortfolioMotion>
+          <ScrollProgressBar />
 
-        <Header />
+          <Header />
 
-        <main className="relative z-10 min-h-[60vh]">{children}</main>
+          <main className="relative z-10 min-h-[60vh]">{children}</main>
 
-        <Footer />
-        <AIChatBot />
+          <Footer />
+          <AIChatBot />
+        </PortfolioMotion>
       </body>
     </html>
   );
