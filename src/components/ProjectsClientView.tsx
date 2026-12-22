@@ -1,148 +1,26 @@
 'use client';
 
-import Link from 'next/link';
-
 import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { ExternalLink } from 'lucide-react';
-import ProjectVisual from './ProjectVisual';
-import { ProjectItem } from '@/data/portfolioData';
+import { motion } from 'framer-motion';
+import type { ProjectItem } from '@/data/portfolioData';
+import FeaturedProjectsShowcase from './FeaturedProjectsShowcase';
 
-interface ProjectsClientViewProps {
-  projects: ProjectItem[];
-}
-
-export default function ProjectsClientView({ projects }: ProjectsClientViewProps) {
-  const categories = ['All', ...Array.from(new Set(projects.map((p) => p.category)))];
-  const [selectedCategory, setSelectedCategory] = useState('All');
-
-  const filteredProjects =
-    selectedCategory === 'All'
-      ? projects
-      : projects.filter((p) => p.category === selectedCategory);
-
+export default function ProjectsClientView({ projects }: { projects: ProjectItem[] }) {
+  const [category, select] = useState('All');
+  const list = category === 'All' ? projects : projects.filter(p => p.category === category);
   return (
-    <section className="py-10 sm:py-14 bg-[#F7F6F2] border-t border-[#E2E0D8]">
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 space-y-12 sm:space-y-16">
-        {/* Category Filter Tabs */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
-          {categories.map((cat) => {
-            const active = selectedCategory === cat;
-            return (
-              <button
-                key={cat}
-                aria-pressed={active} onClick={() => setSelectedCategory(cat)}
-                className={`relative shrink-0 px-5 py-2.5 rounded-full text-xs sm:text-sm font-mono font-semibold transition-colors ${
-                  active
-                    ? 'text-[#F7F6F2]'
-                    : 'text-[#4B5563] hover:text-[#0B0D11] bg-white border border-[#E2E0D8]'
-                }`}
-              >
-                {active && (
-                  <motion.div
-                    layoutId="projectFilterPill"
-                    className="absolute inset-0 bg-[#0B0D11] rounded-full"
-                    transition={{ type: 'spring', stiffness: 360, damping: 28 }}
-                  />
-                )}
-                <span className="relative z-10">{cat}</span>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Unboxed Alternating Split Rows */}
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={selectedCategory}
-            initial={false}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            className="divide-y divide-[#E2E0D8]"
-          >
-            {filteredProjects.map((project, idx) => {
-              const isReversed = idx % 2 === 1;
-              return (
-                <motion.article
-                  key={project.id}
-                  initial={false}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.18 }}
-                  transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-                  className="py-12 sm:py-16 lg:py-20 first:pt-2"
-                >
-                  <div className="grid lg:grid-cols-12 gap-8 lg:gap-14 items-center">
-                    {/* Image Side */}
-                    <div
-                      className={`lg:col-span-7 ${
-                        isReversed ? 'lg:order-2' : 'lg:order-1'
-                      }`}
-                    >
-                      <div className="relative aspect-[16/10] rounded-2xl overflow-hidden bg-[#ECEAE3] group shadow-[0_20px_50px_-20px_rgba(11,13,17,0.18)]">
-                        <ProjectVisual
-                          project={project}
-                          className="group-hover:scale-[1.02] transition-transform duration-700 ease-out"
-                        />
-                      </div>
-                    </div>
-
-                    {/* Editorial Content Side */}
-                    <div
-                      className={`lg:col-span-5 space-y-4 ${
-                        isReversed ? 'lg:order-1' : 'lg:order-2'
-                      }`}
-                    >
-                      <div className="flex items-center justify-between">
-                        <span className="font-mono text-sm font-bold text-[#1D4ED8]">
-                          0{idx + 1} / {project.badgeCategory}
-                        </span>
-                        <span className="font-mono text-xs text-[#6B7280]">
-                          {project.status}
-                        </span>
-                      </div>
-
-                      <h2 className="font-heading font-black text-2xl sm:text-3xl lg:text-[32px] text-[#0B0D11] tracking-tight leading-[1.12]">
-                        {project.title}
-                      </h2>
-
-                      <p className="text-sm text-[#4B5563] leading-relaxed">
-                        {project.summary}
-                      </p>
-
-                      {/* Technology Stack */}
-                      <div className="flex flex-wrap gap-x-3.5 gap-y-1.5 font-mono text-xs text-[#4B5563] pt-1">
-                        {project.technologies.map((tech) => (
-                          <span key={tech} className="inline-flex items-center gap-1.5">
-                            <span className="w-1 h-1 rounded-full bg-[#1D4ED8]" />
-                            <span>{tech}</span>
-                          </span>
-                        ))}
-                      </div>
-
-                      {/* Live Link */}
-                      <Link className="inline-flex items-center gap-2 text-sm font-bold text-[#1D4ED8] hover:underline" href={'/projects/' + project.id}>View case study ↗</Link>
-                      {project.link && (
-                        <div className="pt-2 flex flex-wrap items-center gap-3">
-                          <a
-                            href={project.link}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs sm:text-sm btn-ink"
-                          >
-                            <span>Visit Live</span>
-                            <ExternalLink size={14} />
-                          </a>
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                </motion.article>
-              );
-            })}
-          </motion.div>
-        </AnimatePresence>
+    <section className="shell pb-20">
+      <div className="flex flex-wrap gap-1.5 mb-8" role="group" aria-label="Filter projects">
+        {['All', 'Enterprise Systems', 'Web Applications'].map(item => (
+          <button key={item} onClick={() => select(item)} aria-pressed={item === category}
+            className="relative px-3 sm:px-5 py-3 text-sm font-medium rounded-full border border-stone-300 aria-pressed:text-white">
+            {category === item && <motion.span layoutId="work-filter" className="absolute inset-0 bg-stone-950 rounded-full" transition={{duration:0.22}}/>}
+            <span className="relative">{item === 'Enterprise Systems' ? 'Enterprise' : item === 'Web Applications' ? 'Web apps' : item}</span>
+          </button>
+        ))}
+        <span role="status" className="sr-only">{list.length} projects shown</span>
       </div>
+      <div key={category} className="page-enter"><FeaturedProjectsShowcase projects={list}/></div>
     </section>
   );
 }

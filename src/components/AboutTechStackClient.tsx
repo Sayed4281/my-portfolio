@@ -204,7 +204,7 @@ function TechBrandIcon({ name }: { name: string }) {
 
 export default function AboutTechStackClient({ techSkillGroups }: AboutTechStackClientProps) {
   const tabs = ['All', ...techSkillGroups.map((g) => g.category)];
-  const [activeTab, setActiveTab] = useState('All');
+  const [activeTab, setActiveTab] = useState('Frontend');
 
   const visibleItems =
     activeTab === 'All'
@@ -218,7 +218,7 @@ export default function AboutTechStackClient({ techSkillGroups }: AboutTechStack
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.12 }}
         transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-        className="studio-card p-6 sm:p-8 flex flex-col gap-6"
+        className="bg-white rounded-3xl p-4 sm:p-8 flex flex-col gap-6"
       >
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E2E0D8] pb-4">
           <div className="flex items-center gap-3.5">
@@ -226,18 +226,18 @@ export default function AboutTechStackClient({ techSkillGroups }: AboutTechStack
               <Wrench size={18} />
             </div>
             <div>
-              <h3 className="font-heading font-extrabold text-lg sm:text-xl text-[#0B0D11]">
+              <h2 className="font-heading font-extrabold text-lg sm:text-xl text-[#0B0D11]">
                 Tools &amp; Technologies
-              </h3>
+              </h2>
               <p className="text-xs text-[#6B7280]">
-                Filter by Frontend, Backend, Database, ORM &amp; State, Cloud, Engineering, or SEO
+                Choose a category to explore my stack.
               </p>
             </div>
           </div>
         </div>
 
         {/* Category Filter Tabs */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
+        <div className="flex items-center gap-2 flex-wrap">
           {tabs.map((tab) => {
             const active = activeTab === tab;
             return (
@@ -267,7 +267,7 @@ export default function AboutTechStackClient({ techSkillGroups }: AboutTechStack
         {/* Brand Icon Tile Grid */}
         <motion.div
           layout
-          className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-3"
+          className="grid grid-cols-2 min-[380px]:grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-3"
         >
           <AnimatePresence mode="popLayout">
             {visibleItems.map((name) => (
@@ -278,7 +278,7 @@ export default function AboutTechStackClient({ techSkillGroups }: AboutTechStack
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.94 }}
                 transition={{ duration: 0.2 }}
-                className="rounded-xl bg-[#F7F6F2] border border-[#E2E0D8] hover:border-[#16A34A] hover:bg-white p-3.5 flex flex-col items-center justify-center text-center gap-2 transition-colors group"
+                className="rounded-xl bg-[#F7F6F2] border border-[#E2E0D8] hover:border-[#16A34A] hover:bg-white p-2.5 [overflow-wrap:anywhere] flex flex-col items-center justify-center text-center gap-2 transition-colors group"
               >
                 <div className="w-8 h-8 flex items-center justify-center group-hover:scale-110 transition-transform">
                   <TechBrandIcon name={name} />

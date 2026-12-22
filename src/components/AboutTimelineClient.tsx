@@ -19,7 +19,7 @@ export default function AboutTimelineClient({ workExperience }: AboutTimelineCli
   const lineScaleY = useTransform(scrollYProgress, [0, 1], [0, 1]);
 
   return (
-    <div ref={containerRef} className="relative pl-6 sm:pl-9 space-y-6">
+    <div ref={containerRef} className="relative pl-6 sm:pl-9 space-y-3">
       {/* Static Track */}
       <div className="absolute left-0 top-3 bottom-3 w-[2px] bg-white/10 rounded-full" />
       {/* Scroll-Drawn Acid-Lime Progress Line */}
@@ -74,7 +74,9 @@ export default function AboutTimelineClient({ workExperience }: AboutTimelineCli
             </div>
           </div>
 
-          <ul className="space-y-2 mb-5">
+          <details className="fold border-white/20" open={idx===0}>
+          <summary>Responsibilities &amp; tools</summary>
+          <ul className="space-y-2 mb-5 mt-4">
             {job.responsibilities.map((resp, i) => (
               <li
                 key={i}
@@ -96,6 +98,7 @@ export default function AboutTimelineClient({ workExperience }: AboutTimelineCli
               </span>
             ))}
           </div>
+          </details>
         </motion.div>
       ))}
     </div>

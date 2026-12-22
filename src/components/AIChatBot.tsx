@@ -1,19 +1,28 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { PORTFOLIO_DATA } from '@/data/portfolioData';
 import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Send, Sparkles, MessageSquare, ChevronRight } from 'lucide-react';
+import { X, Send, MessageSquare, ChevronRight } from 'lucide-react';
 
 const AIChatBot = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState([
     {
       type: 'bot',
-      text: "Welcome! I am Sayed's Virtual Assistant. Ask me about his experience, ERP projects, tech stack, or how to get in touch.",
+      text: "Hi! I can share quick answers about Sayed’s work, skills and experience.",
     },
   ]);
+  useEffect(() => {
+    if (!isOpen) return;
+    function close(event: KeyboardEvent) {
+      if (event.key === 'Escape') setIsOpen(false);
+    }
+    document.addEventListener('keydown', close);
+    return () => document.removeEventListener('keydown', close);
+  }, [isOpen]);
   const [input, setInput] = useState('');
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
@@ -74,8 +83,8 @@ const AIChatBot = () => {
   return (
     <>
       <motion.button
-        onClick={() => setIsOpen(!isOpen)}
-        className="fixed bottom-6 right-5 sm:bottom-8 sm:right-8 z-50 w-14 h-14 rounded-full bg-[#0B0D11] text-[#F7F6F2] shadow-[0_12px_32px_rgba(11,13,17,0.28)] border border-white/15 flex items-center justify-center hover:bg-[#1D4ED8] transition-colors"
+        aria-controls="quick-answers" onClick={() => setIsOpen(!isOpen)}
+        className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 w-12 h-12 rounded-full bg-[#0B0D11] text-[#F7F6F2] shadow-[0_12px_32px_rgba(11,13,17,0.28)] border border-white/15 flex items-center justify-center hover:bg-[#1D4ED8] transition-colors"
         initial={{ opacity: 0, scale: 0 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ type: 'spring', delay: 0.8 }}
@@ -107,7 +116,7 @@ const AIChatBot = () => {
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, y: 18, scale: 0.96 }}
+            id="quick-answers" initial={{ opacity: 0, y: 18, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 18, scale: 0.96 }}
             transition={{ duration: 0.2 }}
@@ -116,7 +125,7 @@ const AIChatBot = () => {
             <div className="px-4 py-3.5 bg-[#0B0D11] text-[#F7F6F2] flex items-center justify-between">
               <div className="flex items-center gap-2.5">
                 <div className="w-8 h-8 rounded-lg bg-[#B8F83D] text-[#0B0D11] flex items-center justify-center">
-                  <Sparkles size={15} />
+                  <Image src="/sayed.png" width={32} height={32} className="rounded-lg" alt=""/>
                 </div>
                 <div>
                   <h4 className="text-sm font-heading font-bold">Sayed&apos;s Assistant</h4>
@@ -149,10 +158,11 @@ const AIChatBot = () => {
               <div ref={messagesEndRef} />
             </div>
 
-            <div className="px-3 py-2 bg-white border-t border-[#E2E0D8] flex gap-1.5 overflow-x-auto">
+            <div className="px-3 py-2 bg-white border-t border-[#E2E0D8] flex flex-wrap gap-2 max-h-28 overflow-y-auto">
               <Link href="/projects/hirush-erp" onClick={() => setIsOpen(false)} className="shrink-0 text-xs font-semibold text-blue-700 self-center">Hirush ERP ↗</Link>
                 <a href={PORTFOLIO_DATA.personal.resumeUrl} download className="shrink-0 text-xs font-semibold text-blue-700 self-center">Download CV ↓</a>
                 <Link href="/contact" onClick={() => setIsOpen(false)} className="shrink-0 text-xs font-semibold text-blue-700 self-center">Contact ↗</Link>
+                <a className="text-xs font-semibold text-blue-700 self-center" href={PORTFOLIO_DATA.personal.socials.whatsapp}>WhatsApp ↗</a>
                 {suggestionChips.map((chip) => (
                 <button
                   key={chip}

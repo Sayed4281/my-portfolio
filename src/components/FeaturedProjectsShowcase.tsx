@@ -1,79 +1,28 @@
 import Link from 'next/link';
-
-import { ExternalLink } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
+import type { ProjectItem } from '@/data/portfolioData';
 import ProjectVisual from './ProjectVisual';
-import { ProjectItem } from '@/data/portfolioData';
 
-interface FeaturedProjectsShowcaseProps {
-  projects: ProjectItem[];
-}
-
-export default function FeaturedProjectsShowcase({ projects }: FeaturedProjectsShowcaseProps) {
+export default function FeaturedProjectsShowcase({ projects }: { projects: ProjectItem[] }) {
   return (
-    <div className="divide-y divide-[#E2E0D8] border-t border-[#E2E0D8]">
-      {projects.map((project, idx) => {
-        const isReversed = idx % 2 === 1;
-        return (
-          <article
-            key={project.id}
-            className="py-10 sm:py-14 lg:py-16 last:pb-0"
-          >
-            <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-              {/* Visual Side */}
-              <div className={`lg:col-span-7 ${isReversed ? 'lg:order-2' : 'lg:order-1'}`}>
-                <div className="relative aspect-[16/10] rounded-2xl overflow-hidden bg-[#ECEAE3] group shadow-[0_20px_50px_-20px_rgba(11,13,17,0.16)]">
-                  <ProjectVisual
-                    project={project}
-                    className="group-hover:scale-[1.02] transition-transform duration-700 ease-out"
-                  />
-                </div>
-              </div>
-
-              {/* Editorial Content Side */}
-              <div className={`lg:col-span-5 space-y-4 ${isReversed ? 'lg:order-1' : 'lg:order-2'}`}>
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs sm:text-sm font-bold text-[#1D4ED8]">
-                    0{idx + 1} / {project.badgeCategory}
-                  </span>
-                  <span className="font-mono text-xs text-[#6B7280]">{project.status}</span>
-                </div>
-
-                <h3 className="font-heading font-black text-2xl sm:text-3xl text-[#0B0D11] tracking-tight leading-[1.15]">
-                  {project.title}
-                </h3>
-
-                <p className="text-sm sm:text-base text-[#4B5563] leading-relaxed">
-                  {project.summary}
-                </p>
-
-                <div className="flex flex-wrap gap-x-4 gap-y-1.5 font-mono text-xs text-[#0B0D11]">
-                  {project.technologies.slice(0, 5).map((tech) => (
-                    <span key={tech} className="inline-flex items-center gap-1.5">
-                      <span className="w-1 h-1 rounded-full bg-[#1D4ED8]" />
-                      <span>{tech}</span>
-                    </span>
-                  ))}
-                </div>
-
-                <Link className="inline-flex items-center gap-2 text-sm font-bold text-[#1D4ED8] hover:underline" href={'/projects/' + project.id}>View case study ↗</Link>
-                {project.link && (
-                  <div className="pt-2 flex flex-wrap items-center gap-4">
-                    <a
-                      href={project.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm btn-ink"
-                    >
-                      <span>Visit Live</span>
-                      <ExternalLink size={14} />
-                    </a>
-                  </div>
-                )}
-              </div>
+    <div className="work-grid">
+      {projects.map((project, index) => (
+        <article key={project.id} data-project={project.id} className="work-item">
+          <Link href={'/projects/' + project.id} className="group block h-full rounded-3xl">
+            <div className="work-image">
+              <ProjectVisual project={project} className="rounded-2xl shadow-xl"/>
+              <span className="work-arrow"><ArrowUpRight size={22}/></span>
             </div>
-          </article>
-        );
-      })}
+            <div className="pt-5">
+              <div className="eyebrow flex items-center gap-3"><span>0{index + 1}</span><span className="w-6 border-t border-current"/>{project.badgeCategory}</div>
+              <h3 className="font-bold text-2xl sm:text-3xl mt-2 text-balance">{project.title.split(' — Enterprise')[0]}</h3>
+              <p className="mt-3 text-stone-600 leading-relaxed text-[15px] max-w-2xl">{project.summary}</p>
+              <p className="font-mono text-xs leading-6 mt-3">{project.technologies.slice(0,4).join('  /  ')}</p>
+              <span className="inline-flex items-center gap-2 font-semibold text-sm text-blue-700 mt-4 group-hover:underline">View case study <ArrowUpRight size={16}/></span>
+            </div>
+          </Link>
+        </article>
+      ))}
     </div>
   );
 }

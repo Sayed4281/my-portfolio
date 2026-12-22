@@ -1,0 +1,81 @@
+.shell { width:min(1216px, calc(100% - clamp(36px, 9vw, 144px))); margin-inline:auto }
+.space-block { padding-block:clamp(44px,7vw,98px) }
+.display, .hero-name { font-weight:700; letter-spacing:-.06em; line-height:1.02; text-wrap:balance }
+.display { font-size:clamp(2.2rem,4.6vw,4rem); margin-top:14px }
+.hero-name { font-size:clamp(2.8rem,8.2vw,7rem); line-height:.98 }
+.hero-name span { display:block }
+.eyebrow { font:600 .73rem/1.55 'JetBrains Mono',monospace; letter-spacing:.11em; text-transform:uppercase; color:var(--accent,#1d4ed8) }
+.action,.social,.work-arrow,.choices button { display:inline-flex; gap:8px; align-items:center; justify-content:center; border-radius:999px; transition:background-color .2s,color .2s,transform .2s }
+.action { font-size:14px; min-height:48px; padding:0 clamp(13px,2vw,24px); font-weight:600 }
+.social { width:42px; height:42px; margin-left:-4px }
+.social:hover { background:#e2e8ff; color:#1d4ed8; transform:translateY(-3px) }
+.status-dot { background:#50850a; width:8px; height:8px; margin:0 7px 0 5px; border-radius:50%; box-shadow:0 0 0 5px #dff5b4 }
+.portrait { box-shadow:0 16px 50px -24px #17171766; isolation:isolate }
+.portrait::after { content:''; position:absolute; inset:0; background:radial-gradient(circle, #ffffff80 1px, transparent 1.3px) 0 0/14px 14px; mask-image:radial-gradient(ellipse at top right,black,transparent 45%); pointer-events:none }
+[data-project] { --accent:#1845bb; --wash:#dce6ff }
+[data-project="hirush-finance-tracker"] { --accent:#006344; --wash:#d7f2e6 }
+[data-project="brookvalley-hms"] { --accent:#805309; --wash:#f5e6c9 }
+[data-project="attendance-hrms"] { --accent:#4531aa; --wash:#e1e1ff }
+[data-project="video-editor-portfolio"] { --accent:#792995; --wash:#f1dffa }
+.work-grid { display:grid; gap:48px 36px; grid-template-columns:repeat(2,minmax(0,1fr)) }
+.work-item:first-child { grid-column:1/-1 }
+.work-image { position:relative; display:block; background:linear-gradient(130deg,#ffffff66,transparent),var(--wash); padding:7%; aspect-ratio:1.52; overflow:hidden; border-radius:24px }
+.work-image img { transition:transform .65s cubic-bezier(.16,1,.3,1) }
+.work-arrow { position:absolute; right:4%; top:6%; background:white; color:var(--accent); height:42px; width:42px; box-shadow:0 4px 20px #1111 }
+.work-item a:hover .work-arrow,button.work-image:hover .work-arrow { transform:rotate(10deg); color:white; background:var(--accent) }
+.work-item a:hover img,button.work-image:hover img { transform:scale(1.045) }
+.work-item h3 { overflow-wrap:anywhere }
+.process { display:grid; grid-template-columns:repeat(5,1fr); position:relative }
+.process::before { content:''; height:2px; width:85%; background:#b3c2ed; position:absolute; top:19px; transform-origin:left }
+.process li { position:relative; padding-right:18px }
+.process li span { display:grid; place-items:center; background:#0b0d11; color:white; border-radius:50%; width:40px; height:40px; font:500 13px monospace; margin-bottom:18px }
+.fold { border-top:1px solid #87878755; padding-block:14px }
+.fold summary { list-style:none; display:flex; justify-content:space-between; align-items:center; cursor:pointer; font-weight:600; gap:8px; padding-block:3px }
+.fold summary::-webkit-details-marker { display:none }
+.fold summary::after { content:'+'; font:normal 21px monospace; transition:transform .25s }
+.fold[open] summary::after { transform:rotate(45deg) }
+.fold p { font-size:15px; line-height:1.65; color:#57534e; margin-top:10px }
+.demo { border-radius:24px; background:var(--wash); padding:clamp(18px,4vw,44px); margin-bottom:40px; accent-color:var(--accent) }
+.demo h2 { font-size:clamp(24px,3vw,36px); font-weight:bold; margin:8px 0 16px }
+.choices { display:flex; flex-wrap:wrap; gap:8px; margin-block:20px }
+.choices button,.night { background:white; color:var(--accent); padding:11px 16px; font-size:14px; font-weight:600 }
+.night { padding-inline:0; border-radius:8px }
+.choices button:disabled,.night:disabled { background:#0001; color:#555; cursor:not-allowed }
+.choices button:enabled:hover,.choices button[aria-pressed=true],.night[aria-pressed=true],.night:enabled:hover { background:var(--accent); color:white }
+.reel { position:absolute; inset:-100%; background:repeating-radial-gradient(ellipse at 42% 50%,#251237 0%,#c084fc 5%,#33134f 8%,#10091f 12%); animation:roll 8s linear infinite }
+@keyframes roll { to { transform:rotate(360deg) } }
+form :is(input,textarea):focus { box-shadow:0 0 0 3px #1d4ed81c; border-color:#1d4ed8 }
+form :user-invalid { border-color:#be123c }
+@media(min-width:920px) {
+  .work-item:first-child a { display:grid; grid-template-columns:1.25fr 1fr; gap:5%; align-items:center }
+  .work-item:first-child h3 { font-size:clamp(32px,3.35vw,48px); line-height:1.06 }
+}
+@media(max-width:919px) {
+  .process { grid-template-columns:1fr; gap:20px }
+  .process li { display:grid; grid-template-columns:40px 1fr; gap:18px }
+  .process::before { width:2px; height:88%; left:19px }
+}
+@media(max-width:720px) {
+  .work-grid { grid-template-columns:1fr; gap:36px }
+  .work-image { border-radius:18px }
+  .hero-name { font-size:clamp(42px,13.9vw,80px) }
+  form :is(input,textarea) { font-size:16px }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .hero-name span,.portrait,.fold[open] > :not(summary) { animation:lift .52s cubic-bezier(.16,1,.3,1) backwards }
+  .hero-name span+span { animation-delay:80ms }
+  .portrait { animation-duration:.72s }
+  .status-dot { animation:pulse-ring 2s ease-out 2 }
+  @keyframes lift { from { opacity:0; transform:translateY(13px) } }
+  @keyframes pulse-ring { to { box-shadow:0 0 0 10px transparent } }
+  @supports (animation-timeline:view()) {
+    .work-item { animation:enter linear both; animation-timeline:view(); animation-range:entry 0% entry 38% }
+    @media(min-width:920px) {
+      .process::before { animation:connect linear both; animation-timeline:view(); animation-range:entry 0% cover 40% }
+      @keyframes connect { from { transform:scaleX(0) } }
+    }
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  .portrait > div:first-child { transform:none !important }
+}

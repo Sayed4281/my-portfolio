@@ -27,6 +27,7 @@ export default function ContactClientView() {
     message: '',
   });
 
+  const [copyLabel, setCopyLabel] = useState('Copy email');
   const { personal } = PORTFOLIO_DATA;
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -82,7 +83,7 @@ export default function ContactClientView() {
   };
 
   return (
-    <section className="py-12 sm:py-16 bg-[#F7F6F2] border-t border-[#E2E0D8]">
+    <section className="pt-6 sm:pt-10 pb-14">
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6">
         <div className="grid lg:grid-cols-12 gap-8 items-start">
           {/* Left: Deep Ink Direct Channels Card */}
@@ -91,7 +92,7 @@ export default function ContactClientView() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-5"
+            className="lg:col-span-5 order-last lg:order-first"
           >
             <div className="rounded-[1.75rem] bg-[#0B0D11] text-[#F7F6F2] p-7 sm:p-8 space-y-6">
               <div>
@@ -114,7 +115,7 @@ export default function ContactClientView() {
                   <Mail size={18} className="text-[#B8F83D] shrink-0" />
                   <div className="min-w-0">
                     <div className="text-[10px] font-mono text-[#9CA3AF] uppercase">Email</div>
-                    <div className="text-xs sm:text-sm font-semibold truncate">{personal.email}</div>
+                    <div className="text-xs sm:text-sm font-semibold break-all">{personal.email}</div>
                   </div>
                 </a>
 
@@ -140,7 +141,18 @@ export default function ContactClientView() {
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-white/10 flex items-center justify-between">
+              <div className="flex gap-3 flex-wrap">
+                <button aria-live="polite" className="action btn-lime" onClick={async () => {
+                  try {
+                    await navigator.clipboard.writeText(personal.email);
+                    setCopyLabel('Copied ✓');
+                  } catch {
+                    setCopyLabel('Select the email above to copy');
+                  }
+                }}>{copyLabel}</button>
+                <a className="action border border-white/30" href={personal.socials.whatsapp}>WhatsApp ↗</a>
+              </div>
+              <div className="pt-4 border-t border-white/10 flex flex-wrap gap-3 items-center justify-between">
                 <span className="inline-flex items-center gap-1.5 text-xs font-mono text-[#B8F83D]">
                   <Clock size={14} />
                   <span>Response &lt; 24 hrs</span>
@@ -178,9 +190,9 @@ export default function ContactClientView() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.5, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-7"
+            className="lg:col-span-7 min-w-0"
           >
-            <div className="rounded-[1.75rem] bg-white border border-[#E2E0D8] p-7 sm:p-9 shadow-sm">
+            <div className="rounded-[1.75rem] bg-white border border-[#E2E0D8] p-5 sm:p-9 shadow-sm">
               <div className="mb-6">
                 <h2 className="font-heading font-bold text-2xl text-[#0B0D11] mb-1">
                   Send a Message
@@ -190,7 +202,7 @@ export default function ContactClientView() {
                 </p>
               </div>
 
-              <form method="post" action="/api/contact" ref={formRef} onSubmit={handleSubmit} className="space-y-4">
+              <form method="post" action="/api/contact" ref={formRef} onSubmit={handleSubmit} onInvalid={() => setFeedback({type: 'error', message: 'Check the highlighted field before sending.'})} onChange={() => feedback.type && setFeedback({type: null, message: ''})} className="space-y-4">
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div>
                     <label htmlFor="name" className="block text-xs font-mono font-semibold text-[#0B0D11] uppercase mb-1.5">
@@ -247,7 +259,7 @@ export default function ContactClientView() {
                 <div aria-live="polite">
                   {feedback.type && (
                   <motion.div
-                    initial={false}
+                    initial={{opacity:0,y:6}}
                     animate={{ opacity: 1, y: 0 }}
                     className={`p-3.5 rounded-xl flex items-start gap-2.5 text-xs sm:text-sm ${
                       feedback.type === 'success'

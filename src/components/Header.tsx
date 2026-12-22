@@ -61,13 +61,13 @@ export default function Header() {
     <header
       className={`sticky top-0 z-50 w-full transition-all duration-300 ${
         isScrolled
-          ? 'bg-[#F7F6F2]/90 backdrop-blur-xl border-b border-[#E2E0D8] shadow-[0_8px_30px_rgba(11,13,17,0.05)]'
+          ? 'bg-[#F7F6F2]/95 backdrop-blur-xl border-b border-[#E2E0D8] shadow-sm lg:max-w-[1180px] lg:mx-auto lg:rounded-full lg:top-3 lg:border'
           : 'bg-[#F7F6F2]/75 backdrop-blur-md border-b border-transparent'
       }`}
     >
       <div
         className={`max-w-[1280px] mx-auto px-4 sm:px-6 flex items-center justify-between transition-all duration-300 ${
-          isScrolled ? 'h-[66px] sm:h-[70px]' : 'h-[76px] sm:h-[84px]'
+          isScrolled ? 'h-[66px] sm:h-[66px]' : 'h-[76px] sm:h-[84px]'
         }`}
       >
         <BrandLogo />
@@ -108,7 +108,7 @@ export default function Header() {
             <span>Resume</span>
           </a>
 
-          <MagneticButton strength={20}>
+          <MagneticButton strength={8}>
             <Link
               href="/contact"
               className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full text-sm btn-ink group"

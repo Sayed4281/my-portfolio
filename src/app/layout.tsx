@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import './globals.css';
+import './portfolio.css';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import AIChatBot from '@/components/AIChatBot';
@@ -106,7 +107,7 @@ export default function RootLayout({
 
         <Header />
 
-        <main className="relative z-10 min-h-screen">{children}</main>
+        <main className="relative z-10 min-h-[60vh]">{children}</main>
 
         <Footer />
         <AIChatBot />
